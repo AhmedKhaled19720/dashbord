@@ -55,7 +55,7 @@ id="layout-navbar">
           <div class="dropdown-divider my-1"></div>
         </li>
         <li>
-          <a class="dropdown-item" href="#">
+          <a class="dropdown-item" href="{{ route('users.profile') }}">
             <i class="icon-base bx bx-user icon-md me-3"></i><span>My Profile</span>
           </a>
         </li>

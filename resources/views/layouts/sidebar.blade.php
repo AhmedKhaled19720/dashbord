@@ -21,16 +21,31 @@
 
     <ul class="menu-inner py-1">
         <!-- Dashboards -->
-        <li class="menu-item active open">
+        <li class="menu-item {{ request()->routeIs('home') ? 'active open' : '' }}">
             <a href="javascript:void(0);" class="menu-link menu-toggle">
                 <i class="menu-icon tf-icons bx bx-home-smile"></i>
                 <div class="text-truncate" data-i18n="Dashboards">Dashboards</div>
-                <span class="badge rounded-pill bg-danger ms-auto">5</span>
+                {{-- <span class="badge rounded-pill bg-danger ms-auto">5</span> --}}
             </a>
             <ul class="menu-sub">
-                <li class="menu-item active">
-                    <a href="{{ url('') }}" class="menu-link">
+                <li class="menu-item {{ request()->routeIs('home') ? 'active' : '' }}">
+                    <a href="{{ route('home') }}" class="menu-link">
                         <div class="text-truncate" data-i18n="Analytics">Analytics</div>
+                    </a>
+                </li>
+              
+            </ul>
+        </li>
+        <!-- Users -->
+        <li class="menu-item {{ request()->routeIs('users.*') ? 'active open' : '' }}">
+            <a href="javascript:void(0);" class="menu-link menu-toggle">
+                <i class="menu-icon tf-icons bx bx-user"></i>
+                <div class="text-truncate" data-i18n="Dashboards">Users</div>
+            </a>
+            <ul class="menu-sub">
+                <li class="menu-item {{ request()->routeIs('users.index') ? 'active' : '' }}">
+                    <a href="{{ route('users.index') }}" class="menu-link">
+                        <div class="text-truncate" data-i18n="Analytics">Users</div>
                     </a>
                 </li>
               

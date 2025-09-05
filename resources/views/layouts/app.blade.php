@@ -22,8 +22,10 @@
                 <!-- Content wrapper -->
                 <!-- Content wrapper -->
                 <div class="content-wrapper">
-
+                    <div class="container-xxl flex-grow-1 container-p-y">
+                    @yield('breadcrumb')
                     @yield('content')
+                    </div>
                     @include('layouts.footer')
 
                     <div class="content-backdrop fade"></div>

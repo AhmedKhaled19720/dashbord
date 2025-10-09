@@ -1,8 +1,12 @@
-# 🚀 Laravel Dashboard
+# 🚀 Laravel Dashboard (Admin Module)
 
 ## 📋 Overview
 
-A comprehensive dashboard application built with Laravel 12 featuring a modern and attractive user interface using Bootstrap. Includes a complete authentication system with user management and professional admin interface.
+Admin dashboard built with Laravel 12 and Bootstrap, mounted under `/dashboard` to keep a clean separation between Frontend (public site) and Backend (admin). The dashboard is currently single-language (English only) with left‑to‑right (LTR) layout.
+
+Language and direction:
+- Language: English (en)
+- Direction: LTR only
 
 ## ✨ Key Features
 
@@ -29,36 +33,32 @@ A comprehensive dashboard application built with Laravel 12 featuring a modern a
 - **Multiple Layouts**: Flexible page layout system
 - **Navigation Menus**: Collapsible sidebar navigation
 
-## 🏗️ Project Structure
+## 🏗️ Project Structure (Admin)
 
 ```
 initial-dashboard/
 ├── app/
-│   ├── Http/Controllers/Auth/
-│   │   └── AuthController.php          # Authentication controller
+│   ├── Http/Controllers/Dashboard/
+│   │   ├── Auth/AuthController.php       # Admin auth
+│   │   └── UserController.php            # Users CRUD
 │   └── Models/
-│       └── User.php                    # User model
+│       └── User.php                      # User model (+ isSuperAdmin)
 ├── resources/
-│   ├── views/
-│   │   ├── auth/
-│   │   │   ├── login.blade.php         # Login page
-│   │   │   └── register.blade.php      # Registration page
-│   │   ├── components/
-│   │   │   └── errors.blade.php        # Error display component
-│   │   ├── home/
-│   │   │   └── index.blade.php         # Home page
-│   │   └── layouts/
-│   │       ├── app.blade.php           # Main layout
-│   │       ├── nav.blade.php           # Navigation bar
-│   │       └── sidebar.blade.php       # Sidebar
-│   └── js/
-│       └── app.js                      # JavaScript files
+│   └── views/
+│       └── dashboard/
+│           ├── auth/
+│           │   ├── login.blade.php       # /dashboard/login
+│           │   └── register.blade.php    # /dashboard/register
+│           ├── home/index.blade.php      # /dashboard
+│           ├── users/*                    # Users CRUD + profile
+│           ├── components/errors.blade.php
+│           └── layouts/{app,nav,sidebar}.blade.php
 ├── routes/
-│   └── web.php                         # Application routes
+│   └── web.php                           # Routes with prefix('dashboard')
 └── public/
-    ├── css/                            # CSS files
-    ├── js/                             # JavaScript files
-    └── img/                            # Images and icons
+    ├── css/                              # CSS
+    ├── js/                               # JS
+    └── img/                              # Assets
 ```
 
 ## 🚀 Installation & Setup
@@ -103,8 +103,10 @@ php artisan serve
 npm run dev
 ```
 
-6. **Access the application**
-Open your browser and navigate to: `http://localhost:8000`
+6. **Access the application (Admin)**
+Open your browser and navigate to:
+- Dashboard Home: `http://localhost:8000/dashboard`
+- Login: `http://localhost:8000/dashboard/login`
 
 ## 🔧 Technical Features
 
@@ -126,15 +128,15 @@ Open your browser and navigate to: `http://localhost:8000`
 
 ## 📱 Available Pages
 
-### Public Pages
-- `/` - Home page (protected)
-- `/login` - Login page
-- `/register` - User registration page
+### Admin Routes (prefixed with /dashboard)
+- `/dashboard` - Admin home (protected)
+- `/dashboard/login` - Login page
+- `/dashboard/register` - Registration page
 
 ### Authentication Functions
-- `POST /login` - Process login
-- `POST /register` - Process registration
-- `POST /logout` - Logout
+- `POST /dashboard/login` - Process login
+- `POST /dashboard/register` - Process registration
+- `POST /dashboard/logout` - Logout
 
 ## 🎨 Design & Interface
 

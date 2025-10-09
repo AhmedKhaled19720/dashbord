@@ -1,14 +1,14 @@
-@extends('layouts.app')
+@extends('dashboard.layouts.app')
 @section('title', isset($user) ? __('Edit User') : __('Create User'))
 
 @section('breadcrumb')
     <nav aria-label="breadcrumb">
         <ol class="breadcrumb">
             <li class="breadcrumb-item">
-                <a href="{{ route('home') }}">{{ __('Dashboard') }}</a>
+                    <a href="{{ route('dashboard.home') }}">{{ __('Dashboard') }}</a>
             </li>
             <li class="breadcrumb-item">
-                <a href="{{ route('users.index') }}">{{ __('Users') }}</a>
+                <a href="{{ route('dashboard.users.index') }}">{{ __('Users') }}</a>
             </li>
             <li class="breadcrumb-item active">{{ isset($user) ? __('Edit User') : __('Create User') }}</li>
         </ol>
@@ -39,11 +39,11 @@
                     </h4>
                     <div class="d-flex gap-2">
                         @if(isset($user))
-                            <a href="{{ route('users.show', $user) }}" class="btn btn-info btn-sm">
+                            <a href="{{ route('dashboard.users.show', $user) }}" class="btn btn-info btn-sm">
                                 <i class="bx bx-show me-1"></i>{{ __('View') }}
                             </a>
                         @endif
-                        <a href="{{ route('users.index') }}" class="btn btn-secondary btn-sm">
+                        <a href="{{ route('dashboard.users.index') }}" class="btn btn-secondary btn-sm">
                             <i class="bx bx-arrow-back me-1"></i>{{ __('Back') }}
                         </a>
                     </div>
@@ -59,7 +59,7 @@
                         </div>
                     @endif
 
-                    @include('users._form') 
+                    @include('dashboard.users._form') 
                 </div>
             </div>
         </div>

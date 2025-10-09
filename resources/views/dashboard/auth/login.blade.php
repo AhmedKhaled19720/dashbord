@@ -10,12 +10,12 @@
       name="viewport"
       content="width=device-width, initial-scale=1.0, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0" />
 
-    <title>Demo: Login Basic - Pages | Sneat - Bootstrap Dashboard FREE</title>
+    <title>{{ config('app.name') }} - {{ __('Login') }}</title>
 
     <meta name="description" content="" />
 
     <!-- Favicon -->
-    <link rel="icon" type="image/x-icon" href="{{asset('img/logoicon.png')}}" />
+    <link rel="icon" type="image/x-icon" href="{{asset('img/default.png')}}" />
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -65,16 +65,16 @@
                 <a href="{{url('')}}" class="app-brand-link gap-2">
                   <span class="app-brand-logo demo">
                     <span class="text-primary">
-                      <img src="{{asset('img/logo.png')}}" alt="Logo" width="246" height="150">
+                      <img src="{{asset('img/default.png')}}" alt="Logo" width="246" height="150">
                     </span>
                   </span>
                 </a>
               </div>
-              <form id="formAuthentication" class="mb-6" action="{{url('login')}}" method="post">
+              <form id="formAuthentication" class="mb-6" action="{{url('dashboard/login')}}" method="post">
                 @csrf
                 
                 {{-- Display validation errors --}}
-                <x-errors />
+                @include('dashboard.components.errors')
                 
                 <div class="mb-6">
                   <label for="email" class="form-label">Email</label>
@@ -97,19 +97,13 @@
                   <div class="form-check mb-0">
                     <input class="form-check-input" type="checkbox" id="remember-me" name="remember" />
                     <label class="form-check-label" for="remember-me">
-                      Remember Me
+                      {{ __('Remember Me') }}
                     </label>
                   </div>
                 </div>
-                <button class="btn btn-primary d-grid w-100">Login</button>
+                <button class="btn btn-primary d-grid w-100">{{ __('Login') }}</button>
               </form>
 
-              <p class="text-center">
-                <span>New on our platform?</span>
-                <a href="{{url('register')}}">
-                  <span>Create an account</span>
-                </a>
-              </p>
             </div>
           </div>
           <!-- Login Card -->

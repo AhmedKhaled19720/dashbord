@@ -55,7 +55,7 @@ id="layout-navbar">
           <div class="dropdown-divider my-1"></div>
         </li>
         <li>
-          <a class="dropdown-item" href="{{ route('users.profile') }}">
+          <a class="dropdown-item" href="{{ route('dashboard.users.profile') }}">
             <i class="icon-base bx bx-user icon-md me-3"></i><span>My Profile</span>
           </a>
         </li>
@@ -77,7 +77,7 @@ id="layout-navbar">
           <div class="dropdown-divider my-1"></div>
         </li>
         <li>
-          <form action="{{ route('logout') }}" method="POST">
+          <form action="{{ route('dashboard.logout') }}" method="POST">
             @csrf
             <button type="submit" class="dropdown-item">
               <i class="icon-base bx bx-power-off icon-md me-3"></i>

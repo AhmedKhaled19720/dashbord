@@ -1,11 +1,11 @@
-@extends('layouts.app')
+@extends('dashboard.layouts.app')
 @section('title', 'Profile')
 
 @section('breadcrumb')
     <nav aria-label="breadcrumb">
         <ol class="breadcrumb">
             <li class="breadcrumb-item">
-                <a href="{{ route('home') }}">{{ __('Dashboard') }}</a>
+                <a href="{{ route('dashboard.home') }}">{{ __('Dashboard') }}</a>
             </li>
             <li class="breadcrumb-item active">{{ __('Profile') }}</li>
         </ol>
@@ -54,7 +54,7 @@
                         @method('PUT')
                         
                         <div class="row g-3 mb-3">
-                            @include('components.inputs.text', [
+                            @include('dashboard.components.inputs.text', [
                                 'name' => 'name',
                                 'label' => __('Name'),
                                 'isRequired' => true,
@@ -62,7 +62,7 @@
                                 'value' => $user->name
                             ])
                             
-                            @include('components.inputs.email', [
+                            @include('dashboard.components.inputs.email', [
                                 'name' => 'email',
                                 'label' => __('Email'),
                                 'isRequired' => true,
@@ -90,21 +90,21 @@
                         <h5 class="mb-3">{{ __('Change Password') }}</h5>
                         
                         <div class="row g-3 mb-3">
-                            @include('components.inputs.password', [
+                            @include('dashboard.components.inputs.password', [
                                 'name' => 'current_password',
                                 'label' => __('Current Password'),
                                 'isRequired' => true,
                                 'width' => 6,
                             ])
                             
-                            @include('components.inputs.password', [
+                            @include('dashboard.components.inputs.password', [
                                 'name' => 'password',
                                 'label' => __('New Password'),
                                 'isRequired' => true,
                                 'width' => 6,
                             ])
                             
-                            @include('components.inputs.password', [
+                            @include('dashboard.components.inputs.password', [
                                 'name' => 'password_confirmation',
                                 'label' => __('Confirm New Password'),
                                 'isRequired' => true,

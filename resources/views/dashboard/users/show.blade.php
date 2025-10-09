@@ -1,14 +1,14 @@
-@extends('layouts.app')
+@extends('dashboard.layouts.app')
 @section('title', 'User Details')
 
 @section('breadcrumb')
     <nav aria-label="breadcrumb">
         <ol class="breadcrumb">
             <li class="breadcrumb-item">
-                <a href="{{ route('home') }}">{{ __('Dashboard') }}</a>
+                    <a href="{{ route('dashboard.   home') }}">{{ __('Dashboard') }}</a>
             </li>
             <li class="breadcrumb-item">
-                <a href="{{ route('users.index') }}">{{ __('Users') }}</a>
+                <a href="{{ route('dashboard.users.index') }}">{{ __('Users') }}</a>
             </li>
             <li class="breadcrumb-item active">{{ __('User Details') }}</li>
         </ol>
@@ -22,10 +22,10 @@
                 <div class="card-header d-flex justify-content-between align-items-center">
                     <h4 class="card-title">{{ __('User Details') }}</h4>
                     <div class="d-flex gap-2">
-                        <a href="{{ route('users.edit', $user) }}" class="btn btn-primary btn-sm">
+                        <a href="{{ route('dashboard.users.edit', $user) }}" class="btn btn-primary btn-sm">
                             <i class="bx bx-edit me-1"></i>{{ __('Edit') }}
                         </a>
-                        <a href="{{ route('users.index') }}" class="btn btn-secondary btn-sm">
+                        <a href="{{ route('dashboard.users.index') }}" class="btn btn-secondary btn-sm">
                             <i class="bx bx-arrow-back me-1"></i>{{ __('Back') }}
                         </a>
                     </div>

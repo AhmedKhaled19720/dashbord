@@ -1,7 +1,8 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Http\Controllers\Dashboard;
 
+use App\Http\Controllers\Controller;
 use App\Enums\UserType;
 use App\Models\User;
 use Illuminate\Http\Request;
@@ -13,18 +14,20 @@ class UserController extends Controller
     public function index()
     {
         $users = User::latest()->paginate();
-        return view('users.index', compact('users'));
+        return view('dashboard.users.index', compact('users'));
     }
 
     public function create()
     {
         $userTypes = UserType::cases();
         // Hide SUPER_ADMIN option unless current user is SUPER_ADMIN
-        if (!Auth::user()->isSuperAdmin()) {
+        /** @var \App\Models\User|null $currentUser */
+        $currentUser = Auth::user();
+        if (!$currentUser?->isSuperAdmin()) {
             $userTypes = array_filter($userTypes, fn($type) => $type !== UserType::SUPER_ADMIN);
         }
         
-        return view('users.create', compact('userTypes'));
+        return view('dashboard.users.create', compact('userTypes'));
     }
 
     public function store(Request $request)
@@ -40,23 +43,25 @@ class UserController extends Controller
 
         $user = User::create($validated);
 
-        return redirect()->route('users.index')->with('success', 'User created successfully');
+        return redirect()->route('dashboard.users.index')->with('success', 'User created successfully');
     }
 
     public function show(User $user)
     {
-        return view('users.show', compact('user'));
+        return view('dashboard.users.show', compact('user'));
     }
 
     public function edit(User $user)
     {
         $userTypes = UserType::cases();
         // Hide SUPER_ADMIN option unless current user is SUPER_ADMIN
-        if (!Auth::user()->isSuperAdmin()) {
+        /** @var \App\Models\User|null $currentUser */
+        $currentUser = Auth::user();
+        if (!$currentUser?->isSuperAdmin()) {
             $userTypes = array_filter($userTypes, fn($type) => $type !== UserType::SUPER_ADMIN);
         }
         
-        return view('users.create', compact('user', 'userTypes'));
+        return view('dashboard.users.create', compact('user', 'userTypes'));
     }
 
     public function update(Request $request, User $user)
@@ -69,18 +74,18 @@ class UserController extends Controller
 
         $user->update($validated);
 
-        return redirect()->route('users.index')->with('success', 'User updated successfully');
+        return redirect()->route('dashboard.users.index')->with('success', 'User updated successfully');
     }
 
     public function destroy(User $user)
     {
         // Prevent users from deleting themselves
         if ($user->id === Auth::id()) {
-            return redirect()->route('users.index')->with('error', 'You cannot delete your own account');
+            return redirect()->route('dashboard.users.index')->with('error', 'You cannot delete your own account');
         }
         
         $user->delete();
-        return redirect()->route('users.index')->with('success', 'User deleted successfully');
+        return redirect()->route('dashboard.users.index')->with('success', 'User deleted successfully');
     }
 
     /**
@@ -89,7 +94,7 @@ class UserController extends Controller
     public function profile()
     {
         $user = Auth::user();
-        return view('users.profile', compact('user'));
+        return view('dashboard.users.profile', compact('user'));
     }
 
     /**
@@ -117,7 +122,7 @@ class UserController extends Controller
             'password' => Hash::make($validated['password']),
         ]);
 
-        return redirect()->route('users.profile')->with('success', 'Profile updated successfully');
+        return redirect()->route('dashboard.users.profile')->with('success', 'Profile updated successfully');
     }
 
     /**
@@ -126,7 +131,9 @@ class UserController extends Controller
     public function resetPassword(Request $request, User $user)
     {
         // Only super admin can reset passwords
-        if (!Auth::user()->isSuperAdmin()) {
+        /** @var \App\Models\User|null $currentUser */
+        $currentUser = Auth::user();
+        if (!$currentUser?->isSuperAdmin()) {
             return response()->json(['error' => 'Unauthorized'], 403);
         }
 

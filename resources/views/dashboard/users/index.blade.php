@@ -1,11 +1,11 @@
-@extends('layouts.app')
+@extends('dashboard.layouts.app')
 @section('title', 'Users')
 
 @section('breadcrumb')
 <nav aria-label="breadcrumb">
   <ol class="breadcrumb">
     <li class="breadcrumb-item">
-      <a href="{{ route('home') }}">{{__('Dashboard') }}</a>
+      <a href="{{ route('dashboard.home') }}">{{__('Dashboard') }}</a>
     </li>
     <li class="breadcrumb-item active">{{__('Users') }}</li>
   </ol>
@@ -32,7 +32,7 @@
         <div class="card">
             <div class="card-header d-flex justify-content-between align-items-center">
                 <h4 class="card-title mb-0">{{__('Users') }}</h4>
-                <a href="{{ route('users.create') }}" class="btn btn-primary">
+                <a href="{{ route('dashboard.users.create') }}" class="btn btn-primary">
                   <i class="bx bx-plus me-1"></i>{{__('Add User') }}
                 </a>
             </div>
@@ -78,10 +78,10 @@
                                         <i class="bx bx-dots-vertical-rounded"></i>
                                       </button>
                                       <div class="dropdown-menu">
-                                        <a class="dropdown-item" href="{{ route('users.show', $user) }}">
+                                        <a class="dropdown-item" href="{{ route('dashboard.users.show', $user) }}">
                                           <i class="bx bx-show me-1"></i> {{__('View') }}
                                         </a>
-                                        <a class="dropdown-item" href="{{ route('users.edit', $user) }}">
+                                        <a class="dropdown-item" href="{{ route('dashboard.users.edit', $user) }}">
                                           <i class="bx bx-edit-alt me-1"></i> {{__('Edit') }}
                                         </a>
                                         @if(auth()->user()->isSuperAdmin() && $user->id !== auth()->id())
@@ -91,7 +91,7 @@
                                         @endif
                                         <div class="dropdown-divider"></div>
                                         @if($user->id !== auth()->id())
-                                        <form action="{{ route('users.destroy', $user) }}" method="POST" class="d-inline">
+                                        <form action="{{ route('dashboard.users.destroy', $user) }}" method="POST" class="d-inline">
                                           @csrf
                                           @method('DELETE')
                                           <button type="submit" class="dropdown-item text-danger" onclick="return confirm('{{__('Are you sure you want to delete this user?') }}')">

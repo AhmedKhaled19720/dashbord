@@ -1,13 +1,13 @@
 
 
-<form action="{{ isset($user) ? route('users.update', $user) : route('users.store') }}" method="POST">
+<form action="{{ isset($user) ? route('dashboard.users.update', $user) : route('dashboard.users.store') }}" method="POST">
     @csrf
     @if(isset($user))
         @method('PUT')
     @endif
     
     <div class="row g-3 mb-3">
-        @include('components.inputs.text', [
+        @include('dashboard.components.inputs.text', [
             'name' => 'name',
             'label' => __('Name'),
             'isRequired' => true,
@@ -15,7 +15,7 @@
             'value' => isset($user) ? $user->name : old('name')
         ])
         
-        @include('components.inputs.email', [
+        @include('dashboard.components.inputs.email', [
             'name' => 'email',
             'label' => __('Email'),
             'isRequired' => true,
@@ -45,7 +45,7 @@
             <i class="bx bx-{{ isset($user) ? 'save' : 'plus' }} me-1"></i>
             {{ isset($user) ? __('Update') : __('Create') }}
         </button>
-        <a href="{{ route('users.index') }}" class="btn btn-secondary">
+        <a href="{{ route('dashboard.users.index') }}" class="btn btn-secondary">
             <i class="bx bx-arrow-back me-1"></i>
             {{ __('Back') }}
         </a>

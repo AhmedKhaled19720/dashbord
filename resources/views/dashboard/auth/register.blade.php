@@ -7,12 +7,12 @@
     <meta name="viewport"
         content="width=device-width, initial-scale=1.0, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0" />
 
-    <title>Demo: Register Basic - Pages | Sneat - Bootstrap Dashboard FREE</title>
+    <title>{{ config('app.name') }} - {{ __('Register') }}</title>
 
     <meta name="description" content="" />
 
     <!-- Favicon -->
-    <link rel="icon" type="image/x-icon" href="{{ asset('img/logoicon.png') }}" />
+    <link rel="icon" type="image/x-icon" href="{{ asset('img/default.png') }}" />
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -62,7 +62,7 @@
                             <a href="{{ url('') }}" class="app-brand-link gap-2">
                                 <span class="app-brand-logo demo">
                                     <span class="text-primary">
-                                        <img src="{{ asset('img/logo.png') }}" alt="Logo" width="246"
+                                        <img src="{{ asset('img/default.png') }}" alt="Logo" width="246"
                                             height="150">
                                     </span>
                                 </span>
@@ -74,23 +74,23 @@
 
                             </a>
                         </div>
-                        <form id="formAuthentication" class="mb-6" action="{{ url('register') }}" method="post">
+                        <form id="formAuthentication" class="mb-6" action="{{ url('dashboard/register') }}" method="post">
                             @csrf
 
                             {{-- Display validation errors --}}
-                            @include('components.errors')
+                            @include('dashboard.components.errors')
                             <div class="mb-6">
-                                <label for="name" class="form-label">Name</label>
+                                <label for="name" class="form-label">{{ __('Name') }}</label>
                                 <input type="text" class="form-control" id="name" name="name"
                                     placeholder="Enter your name" autofocus />
                             </div>
                             <div class="mb-6">
-                                <label for="email" class="form-label">Email</label>
+                                <label for="email" class="form-label">{{ __('Email') }}</label>
                                 <input type="text" class="form-control" id="email" name="email"
                                     placeholder="Enter your email" />
                             </div>
                             <div class="form-password-toggle mb-6">
-                                <label class="form-label" for="password">Password</label>
+                                <label class="form-label" for="password">{{ __('Password') }}</label>
                                 <div class="input-group input-group-merge">
                                     <input type="password" id="password" class="form-control" name="password"
                                         placeholder="&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;"
@@ -100,7 +100,7 @@
                                 </div>
                             </div>
                             <div class="form-password-toggle mb-6">
-                                <label class="form-label" for="password_confirmation">Confirm Password</label>
+                                <label class="form-label" for="password_confirmation">{{ __('Confirm Password') }}</label>
                                 <div class="input-group input-group-merge">
                                     <input type="password" id="password_confirmation" class="form-control"
                                         name="password_confirmation"
@@ -115,18 +115,18 @@
                                     <input class="form-check-input" type="checkbox" id="terms-conditions"
                                         name="terms" />
                                     <label class="form-check-label" for="terms-conditions">
-                                        I agree to
+                                        {{ __('I agree to') }}
                                         <a href="javascript:void(0);">privacy policy & terms</a>
                                     </label>
                                 </div>
                             </div>
-                            <button class="btn btn-primary d-grid w-100">Register</button>
+                            <button class="btn btn-primary d-grid w-100">{{ __('Register') }}</button>
                         </form>
 
                         <p class="text-center">
-                            <span>Already have an account?</span>
-                            <a href="{{ url('login') }}">
-                                <span>Login</span>
+                            <span>{{ __('Already have an account?') }}</span>
+                            <a href="{{ url('dashboard/login') }}">
+                                <span>{{ __('Login') }}</span>
                             </a>
                         </p>
                     </div>

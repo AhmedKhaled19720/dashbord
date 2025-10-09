@@ -4,7 +4,7 @@
         <a href="{{ url('') }}" class="app-brand-link">
             <span class="app-brand-logo demo">
                 <span class="text-primary">
-                   <img src="{{asset('img/logo.png')}}" alt="Logo" width="98" height="60">
+                   <img src="{{ asset('img/default.png') }}" alt="Logo" width="98" height="60">
                 </span>
             </span>
             
@@ -29,7 +29,7 @@
             </a>
             <ul class="menu-sub">
                 <li class="menu-item {{ request()->routeIs('home') ? 'active' : '' }}">
-                    <a href="{{ route('home') }}" class="menu-link">
+                    <a href="{{ route('dashboard.home') }}" class="menu-link">
                         <div class="text-truncate" data-i18n="Analytics">Analytics</div>
                     </a>
                 </li>
@@ -44,7 +44,7 @@
             </a>
             <ul class="menu-sub">
                 <li class="menu-item {{ request()->routeIs('users.index') ? 'active' : '' }}">
-                    <a href="{{ route('users.index') }}" class="menu-link">
+                    <a href="{{ route('dashboard.users.index') }}" class="menu-link">
                         <div class="text-truncate" data-i18n="Analytics">Users</div>
                     </a>
                 </li>

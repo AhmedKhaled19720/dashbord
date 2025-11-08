@@ -4,10 +4,10 @@
         <a href="{{ url('') }}" class="app-brand-link">
             <span class="app-brand-logo demo">
                 <span class="text-primary">
-                   <img src="{{ asset('img/default.png') }}" alt="Logo" width="98" height="60">
+                    <img src="{{ asset('img/default.png') }}" alt="Logo" width="98" height="60">
                 </span>
             </span>
-            
+
         </a>
 
         <a href="javascript:void(0);" class="layout-menu-toggle menu-link text-large ms-auto">
@@ -20,37 +20,53 @@
     <div class="menu-inner-shadow"></div>
 
     <ul class="menu-inner py-1">
-        <!-- Dashboards -->
-        <li class="menu-item {{ request()->routeIs('home') ? 'active open' : '' }}">
-            <a href="javascript:void(0);" class="menu-link menu-toggle">
+        <!-- Dashboard -->
+        <li class="menu-item {{ request()->routeIs('home') ? 'active' : '' }}">
+            <a href="{{ route('dashboard.home') }}" class="menu-link">
                 <i class="menu-icon tf-icons bx bx-home-smile"></i>
-                <div class="text-truncate" data-i18n="Dashboards">Dashboards</div>
-                {{-- <span class="badge rounded-pill bg-danger ms-auto">5</span> --}}
+                <div class="text-truncate">{{ __('Dashboard') }}</div>
             </a>
-            <ul class="menu-sub">
-                <li class="menu-item {{ request()->routeIs('home') ? 'active' : '' }}">
-                    <a href="{{ route('dashboard.home') }}" class="menu-link">
-                        <div class="text-truncate" data-i18n="Analytics">Analytics</div>
-                    </a>
-                </li>
-              
-            </ul>
         </li>
         <!-- Users -->
         <li class="menu-item {{ request()->routeIs('users.*') ? 'active open' : '' }}">
             <a href="javascript:void(0);" class="menu-link menu-toggle">
                 <i class="menu-icon tf-icons bx bx-user"></i>
-                <div class="text-truncate" data-i18n="Dashboards">Users</div>
+                <div class="text-truncate">{{ __('Users') }}</div>
             </a>
             <ul class="menu-sub">
                 <li class="menu-item {{ request()->routeIs('users.index') ? 'active' : '' }}">
                     <a href="{{ route('dashboard.users.index') }}" class="menu-link">
-                        <div class="text-truncate" data-i18n="Analytics">Users</div>
+                        <div class="text-truncate">{{ __('Users') }}</div>
                     </a>
                 </li>
-              
             </ul>
         </li>
+        <!-- Roles & Permissions -->
+        @canany(['roles.view', 'permissions.view'])
+            <li
+                class="menu-item {{ request()->routeIs('roles.*') || request()->routeIs('permissions.*') ? 'active open' : '' }}">
+                <a href="javascript:void(0);" class="menu-link menu-toggle">
+                    <i class="menu-icon tf-icons bx bx-shield"></i>
+                    <div class="text-truncate">{{ __('Roles & Permissions') }}</div>
+                </a>
+                <ul class="menu-sub">
+                    @can('roles.view')
+                        <li class="menu-item {{ request()->routeIs('roles.*') ? 'active' : '' }}">
+                            <a href="{{ route('dashboard.roles.index') }}" class="menu-link">
+                                <div class="text-truncate">{{ __('Roles') }}</div>
+                            </a>
+                        </li>
+                    @endcan
+                    @can('permissions.view')
+                        <li class="menu-item {{ request()->routeIs('permissions.*') ? 'active' : '' }}">
+                            <a href="{{ route('dashboard.permissions.index') }}" class="menu-link">
+                                <div class="text-truncate">{{ __('Permissions') }}</div>
+                            </a>
+                        </li>
+                    @endcan
+                </ul>
+            </li>
+        @endcanany
     </ul>
 </aside>
 <!-- / Menu -->

@@ -17,18 +17,45 @@ class AuthController extends Controller
 
     public function login(Request $request)
     {
-        $credentials = $request->validate([
-            'email' => ['required', 'email'],
+        $request->validate([
+            'login' => ['required', 'string'], // Can be email, code, or phone
             'password' => ['required'],
         ]);
 
-        if (Auth::attempt($credentials)) {
+        $login = $request->input('login');
+        $password = $request->input('password');
+
+        // Try to find user by email, code, or phone
+        $user = null;
+        
+        // First, try email
+        if (filter_var($login, FILTER_VALIDATE_EMAIL)) {
+            $user = User::where('email', $login)->first();
+        }
+        
+        // If not found and it's all numbers, try code first, then phone
+        if (!$user && preg_match('/^[0-9]+$/', $login)) {
+            // Try code first
+            $user = User::where('code', $login)->first();
+            
+            // If not found, try phone
+            if (!$user) {
+                $user = User::where('phone', $login)->first();
+            }
+        } 
+        // If not found and not all numbers, try phone
+        elseif (!$user) {
+            $user = User::where('phone', $login)->first();
+        }
+
+        if ($user && Hash::check($password, $user->password)) {
+            Auth::login($user);
             $request->session()->regenerate();
             return redirect()->intended(route('dashboard.home'));
         }
 
         return back()->withErrors([
-            'email' => 'بيانات الدخول غلط!',
+            'login' => 'بيانات الدخول غلط!',
         ]);
     }
 

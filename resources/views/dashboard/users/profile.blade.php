@@ -33,7 +33,7 @@
                 <div class="card-header d-flex justify-content-between align-items-center">
                     <h4 class="card-title">{{ __('My Profile') }}</h4>
                     <div class="d-flex gap-2">
-                        <a href="{{ route('users.index') }}" class="btn btn-secondary btn-sm">
+                        <a href="{{ route('dashboard.users.index') }}" class="btn btn-secondary btn-sm">
                             <i class="bx bx-arrow-back me-1"></i>{{ __('Back to Users') }}
                         </a>
                     </div>
@@ -49,7 +49,7 @@
                         </div>
                     @endif
 
-                    <form action="{{ route('users.profile.update') }}" method="POST">
+                    <form action="{{ route('dashboard.users.profile.update') }}" method="POST">
                         @csrf
                         @method('PUT')
                         
@@ -71,11 +71,29 @@
                             ])
                             
                             <div class="col-md-6">
-                                <label class="form-label">{{ __('User Type') }}</label>
+                                <label class="form-label">{{ __('Code') }}</label>
                                 <div class="form-control-plaintext">
-                                    <span class="badge bg-{{ $user->type->value === 'super_admin' ? 'danger' : ($user->type->value === 'admin' ? 'warning' : 'primary') }}">
-                                        {{ ucfirst(str_replace('_', ' ', $user->type->value)) }}
-                                    </span>
+                                    <span class="badge bg-info">{{ $user->code ?? __('N/A') }}</span>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-6">
+                                <label class="form-label">{{ __('Phone') }}</label>
+                                <div class="form-control-plaintext">{{ $user->phone ?? __('N/A') }}</div>
+                            </div>
+                            
+                            <div class="col-md-6">
+                                <label class="form-label">{{ __('Role') }}</label>
+                                <div class="form-control-plaintext">
+                                    @if($user->roles->count() > 0)
+                                        @foreach($user->roles as $role)
+                                            <span class="badge bg-{{ $role->name === 'super_admin' ? 'danger' : ($role->name === 'admin' ? 'warning' : 'primary') }}">
+                                                {{ ucfirst(str_replace('_', ' ', $role->name)) }}
+                                            </span>
+                                        @endforeach
+                                    @else
+                                        <span class="badge bg-secondary">{{ __('No Role') }}</span>
+                                    @endif
                                 </div>
                             </div>
                             
@@ -117,7 +135,7 @@
                                 <i class="bx bx-save me-1"></i>
                                 {{ __('Update Profile') }}
                             </button>
-                            <a href="{{ route('users.index') }}" class="btn btn-secondary">
+                            <a href="{{ route('dashboard.users.index') }}" class="btn btn-secondary">
                                 <i class="bx bx-arrow-back me-1"></i>
                                 {{ __('Back') }}
                             </a>

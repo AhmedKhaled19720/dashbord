@@ -1,0 +1,210 @@
+/* RTL Support Styles */
+
+[dir="rtl"] {
+    direction: rtl;
+    text-align: right;
+}
+
+[dir="rtl"] body {
+    font-family: 'Cairo', 'Tajawal', 'Public Sans', sans-serif;
+}
+
+/* Flip margins and paddings */
+[dir="rtl"] .me-1 { margin-left: 0.25rem !important; margin-right: 0 !important; }
+[dir="rtl"] .me-2 { margin-left: 0.5rem !important; margin-right: 0 !important; }
+[dir="rtl"] .me-3 { margin-left: 1rem !important; margin-right: 0 !important; }
+[dir="rtl"] .me-4 { margin-left: 1.5rem !important; margin-right: 0 !important; }
+[dir="rtl"] .me-auto { margin-left: auto !important; margin-right: 0 !important; }
+
+[dir="rtl"] .ms-1 { margin-right: 0.25rem !important; margin-left: 0 !important; }
+[dir="rtl"] .ms-2 { margin-right: 0.5rem !important; margin-left: 0 !important; }
+[dir="rtl"] .ms-3 { margin-right: 1rem !important; margin-left: 0 !important; }
+[dir="rtl"] .ms-4 { margin-right: 1.5rem !important; margin-left: 0 !important; }
+[dir="rtl"] .ms-auto { margin-right: auto !important; margin-left: 0 !important; }
+
+[dir="rtl"] .ps-1 { padding-left: 0.25rem !important; padding-right: 0 !important; }
+[dir="rtl"] .ps-2 { padding-left: 0.5rem !important; padding-right: 0 !important; }
+[dir="rtl"] .ps-3 { padding-left: 1rem !important; padding-right: 0 !important; }
+
+[dir="rtl"] .pe-1 { padding-right: 0.25rem !important; padding-left: 0 !important; }
+[dir="rtl"] .pe-2 { padding-right: 0.5rem !important; padding-left: 0 !important; }
+[dir="rtl"] .pe-3 { padding-right: 1rem !important; padding-left: 0 !important; }
+
+/* Text alignment */
+[dir="rtl"] .text-start { text-align: right !important; }
+[dir="rtl"] .text-end { text-align: left !important; }
+
+/* Flexbox direction */
+[dir="rtl"] .flex-row { flex-direction: row-reverse !important; }
+
+/* Dropdown menu */
+[dir="rtl"] .dropdown-menu-end { right: auto !important; left: 0 !important; }
+
+/* Language Switcher */
+[dir="rtl"] .dropdown-language .dropdown-item {
+    text-align: right;
+}
+
+[dir="rtl"] .dropdown-language .dropdown-item i.bx-flag {
+    margin-right: 0.5rem;
+    margin-left: 0;
+}
+
+[dir="rtl"] .dropdown-language .dropdown-item i.bx-check {
+    margin-left: 0;
+    margin-right: auto;
+}
+
+/* Navbar */
+[dir="rtl"] .navbar-nav-right {
+    margin-left: 0 !important;
+    margin-right: auto !important;
+}
+
+[dir="rtl"] .layout-menu-toggle {
+    margin-right: 1rem;
+    margin-left: 0;
+}
+
+[dir="rtl"] .layout-menu-toggle .bx-chevron-left {
+    transform: scaleX(-1);
+}
+
+/* Sidebar */
+[dir="rtl"] .layout-menu {
+    right: 0;
+    left: auto;
+    transform: translateX(0);
+}
+
+/* Fix sidebar hiding on small screens in RTL */
+@media (max-width: 1199.98px) {
+    [dir="rtl"] .layout-menu {
+        left: auto !important;
+        right: 0 !important;
+        transform: translateX(100%) !important;
+        transition: transform 0.3s ease-in-out !important;
+    }
+
+    [dir="rtl"] .layout-menu-expanded .layout-menu {
+        transform: translateX(0) !important;
+    }
+
+    [dir="rtl"] .layout-page {
+        margin-right: 0 !important;
+        margin-left: 0 !important;
+    }
+}
+
+/* Remove duplicate padding - core.css already handles padding-inline-start for RTL automatically */
+[dir="rtl"] .layout-menu-fixed:not(.layout-menu-collapsed) .layout-page,
+[dir="rtl"] .layout-menu-fixed-offcanvas:not(.layout-menu-collapsed) .layout-page {
+    margin-right: 0 !important;
+    margin-left: 0 !important;
+    /* padding-inline-start is handled by core.css automatically for RTL */
+}
+
+[dir="rtl"] .layout-menu-toggle {
+    right: auto;
+    left: 0;
+}
+
+[dir="rtl"] .menu-link {
+    text-align: right;
+}
+
+[dir="rtl"] .menu-icon {
+    margin-left: 0.75rem;
+    margin-right: 0;
+}
+
+/* Form controls */
+[dir="rtl"] .form-control,
+[dir="rtl"] .form-select {
+    text-align: right;
+}
+
+/* Badge and labels */
+[dir="rtl"] .badge {
+    margin-left: 0.5rem;
+    margin-right: 0;
+}
+
+/* Icons */
+[dir="rtl"] .icon-base {
+    display: inline-block;
+}
+
+/* Buttons */
+[dir="rtl"] .btn i {
+    margin-left: 0.5rem;
+    margin-right: 0;
+}
+
+[dir="rtl"] .btn-group > .btn:not(:first-child) {
+    margin-right: -1px;
+    margin-left: 0;
+}
+
+/* Tables */
+[dir="rtl"] table {
+    text-align: right;
+}
+
+[dir="rtl"] .table th,
+[dir="rtl"] .table td {
+    text-align: right;
+}
+
+/* Cards */
+[dir="rtl"] .card-header {
+    text-align: right;
+}
+
+/* Pagination */
+[dir="rtl"] .pagination {
+    direction: rtl;
+}
+
+/* Input groups */
+[dir="rtl"] .input-group-text {
+    border-left: 0;
+    border-right: 1px solid #d9dee3;
+}
+
+[dir="rtl"] .input-group > .form-control {
+    border-right: 0;
+    border-left: 1px solid #d9dee3;
+}
+
+/* Modal */
+[dir="rtl"] .modal-header .btn-close {
+    margin-left: 0;
+    margin-right: auto;
+}
+
+/* Alert */
+[dir="rtl"] .alert {
+    text-align: right;
+}
+
+/* List group */
+[dir="rtl"] .list-group-item {
+    text-align: right;
+}
+
+/* Breadcrumb */
+[dir="rtl"] .breadcrumb-item + .breadcrumb-item::before {
+    content: "/";
+    float: right !important;
+    padding-right: 0 !important;
+    padding-left: var(--bs-breadcrumb-item-padding-x, 0.5rem) !important;
+}
+
+/* Utilities */
+[dir="rtl"] .float-start { float: right !important; }
+[dir="rtl"] .float-end { float: left !important; }
+
+[dir="rtl"] .text-start { text-align: right !important; }
+[dir="rtl"] .text-end { text-align: left !important; }
+

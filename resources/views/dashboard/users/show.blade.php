@@ -5,7 +5,7 @@
     <nav aria-label="breadcrumb">
         <ol class="breadcrumb">
             <li class="breadcrumb-item">
-                    <a href="{{ route('dashboard.   home') }}">{{ __('Dashboard') }}</a>
+                    <a href="{{ route('dashboard.home') }}">{{ __('Dashboard') }}</a>
             </li>
             <li class="breadcrumb-item">
                 <a href="{{ route('dashboard.users.index') }}">{{ __('Users') }}</a>
@@ -52,8 +52,40 @@
                                             <td>{{ $user->name }}</td>
                                         </tr>
                                         <tr>
+                                            <td class="fw-medium">{{ __('Code') }}:</td>
+                                            <td><span class="badge bg-info">{{ $user->code ?? __('N/A') }}</span></td>
+                                        </tr>
+                                        <tr>
                                             <td class="fw-medium">{{ __('Email') }}:</td>
                                             <td>{{ $user->email }}</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="fw-medium">{{ __('Phone') }}:</td>
+                                            <td>{{ $user->phone ?? __('N/A') }}</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="fw-medium">{{ __('Status') }}:</td>
+                                            <td>
+                                                @if($user->is_active)
+                                                    <span class="badge bg-success">{{ __('Active') }}</span>
+                                                @else
+                                                    <span class="badge bg-danger">{{ __('Inactive') }}</span>
+                                                @endif
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td class="fw-medium">{{ __('Role') }}:</td>
+                                            <td>
+                                                @if($user->roles->count() > 0)
+                                                    @foreach($user->roles as $role)
+                                                        <span class="badge bg-{{ $role->name === 'super_admin' ? 'danger' : ($role->name === 'admin' ? 'warning' : 'primary') }}">
+                                                            {{ ucfirst(str_replace('_', ' ', $role->name)) }}
+                                                        </span>
+                                                    @endforeach
+                                                @else
+                                                    <span class="badge bg-secondary">{{ __('No Role') }}</span>
+                                                @endif
+                                            </td>
                                         </tr>
                                         <tr>
                                             <td class="fw-medium">{{ __('Email Verified') }}:</td>

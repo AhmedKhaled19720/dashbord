@@ -77,8 +77,12 @@
                 @include('dashboard.components.errors')
                 
                 <div class="mb-6">
-                  <label for="email" class="form-label">Email</label>
-                  <input type="text" class="form-control" id="email" name="email" placeholder="Enter your email" autofocus />
+                  <label for="login" class="form-label">{{ __('Email, Code, or Phone') }}</label>
+                  <input type="text" class="form-control @error('login') is-invalid @enderror" id="login" name="login" placeholder="{{ __('Enter email, code, or phone') }}" autofocus value="{{ old('login') }}" />
+                  @error('login')
+                    <div class="invalid-feedback">{{ $message }}</div>
+                  @enderror
+                  <small class="form-text text-muted">{{ __('You can login with your email, code, or phone number') }}</small>
                 </div>
                 <div class="form-password-toggle">
                   <label class="form-label" for="password">Password</label>

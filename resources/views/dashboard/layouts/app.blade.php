@@ -1,6 +1,6 @@
 <!doctype html>
 
-<html lang="en" class="layout-menu-fixed layout-compact" data-template="vertical-menu-template-free">
+<html lang="{{ getCurrentLocale() }}" dir="{{ getDirection() }}" class="layout-menu-fixed layout-compact" data-template="vertical-menu-template-free">
 
 <head>
     @include('dashboard.layouts.head')

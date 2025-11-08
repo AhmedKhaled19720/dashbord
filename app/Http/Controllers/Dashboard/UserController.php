@@ -3,14 +3,15 @@
 namespace App\Http\Controllers\Dashboard;
 
 use App\Http\Controllers\Controller;
-use App\Enums\UserType;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
+use Spatie\Permission\Models\Role;
 
 class UserController extends Controller
 {
+
     public function index()
     {
         $users = User::latest()->paginate();
@@ -19,29 +20,54 @@ class UserController extends Controller
 
     public function create()
     {
-        $userTypes = UserType::cases();
-        // Hide SUPER_ADMIN option unless current user is SUPER_ADMIN
+        if ($redirect = checkPermission('users.create')) {
+            return $redirect;
+        }
+
+        $roles = Role::orderBy('name')->get();
         /** @var \App\Models\User|null $currentUser */
         $currentUser = Auth::user();
-        if (!$currentUser?->isSuperAdmin()) {
-            $userTypes = array_filter($userTypes, fn($type) => $type !== UserType::SUPER_ADMIN);
+        // Hide super_admin role unless current user is super admin
+        if (!$currentUser?->hasRole('super_admin')) {
+            $roles = $roles->filter(fn($role) => $role->name !== 'super_admin');
         }
-        
-        return view('dashboard.users.create', compact('userTypes'));
+
+        return view('dashboard.users.create', compact('roles'));
     }
 
     public function store(Request $request)
     {
+        if ($redirect = checkPermission('users.create')) {
+            return $redirect;
+        }
+
         $validated = $request->validate([
             'name' => ['required','string','max:255'],
             'email' => ['required','email','unique:users,email'],
-            'type' => ['required', 'in:' . implode(',', array_map(fn($type) => $type->value, UserType::cases()))],
+            'phone' => ['nullable','string','max:20'],
+            'code' => ['nullable','string','max:20','unique:users,code','regex:/^[0-9]+$/'],
+            'password' => ['required','confirmed','min:6'],
+            'is_active' => ['nullable','boolean'],
+            'role' => ['required', 'exists:roles,id'],
         ]);
 
-        // Set default password for new users
-        $validated['password'] = bcrypt('password123');
+        // Generate code automatically if not provided
+        if (empty($validated['code'])) {
+            $validated['code'] = generateUserCode();
+        }
 
-        $user = User::create($validated);
+        $user = User::create([
+            'name' => $validated['name'],
+            'email' => $validated['email'],
+            'phone' => $validated['phone'] ?? null,
+            'code' => $validated['code'],
+            'password' => Hash::make($validated['password']),
+            'is_active' => $request->has('is_active') ? true : false,
+        ]);
+
+        // Assign role to user
+        $role = Role::findOrFail($validated['role']);
+        $user->assignRole($role);
 
         return redirect()->route('dashboard.users.index')->with('success', 'User created successfully');
     }
@@ -53,37 +79,81 @@ class UserController extends Controller
 
     public function edit(User $user)
     {
-        $userTypes = UserType::cases();
-        // Hide SUPER_ADMIN option unless current user is SUPER_ADMIN
+        if ($redirect = checkPermission('users.edit')) {
+            return $redirect;
+        }
+
+        $roles = Role::orderBy('name')->get();
         /** @var \App\Models\User|null $currentUser */
         $currentUser = Auth::user();
-        if (!$currentUser?->isSuperAdmin()) {
-            $userTypes = array_filter($userTypes, fn($type) => $type !== UserType::SUPER_ADMIN);
+        // Hide super_admin role unless current user is super admin
+        if (!$currentUser?->hasRole('super_admin')) {
+            $roles = $roles->filter(fn($role) => $role->name !== 'super_admin');
         }
-        
-        return view('dashboard.users.create', compact('user', 'userTypes'));
+
+        return view('dashboard.users.create', compact('user', 'roles'));
     }
 
     public function update(Request $request, User $user)
     {
-        $validated = $request->validate([
+        if ($redirect = checkPermission('users.edit')) {
+            return $redirect;
+        }
+
+        $rules = [
             'name' => ['required','string','max:255'],
             'email' => ['required','email','unique:users,email,'.$user->id],
-            'type' => ['required', 'in:' . implode(',', array_map(fn($type) => $type->value, UserType::cases()))],
-        ]);
+            'phone' => ['nullable','string','max:20'],
+            'code' => ['nullable','string','max:20','unique:users,code,'.$user->id,'regex:/^[0-9]+$/'],
+            'is_active' => ['nullable','boolean'],
+            'role' => ['required', 'exists:roles,id'],
+        ];
 
-        $user->update($validated);
+        // Add password validation only if password is provided
+        if ($request->filled('password')) {
+            $rules['password'] = ['required','confirmed','min:6'];
+        }
+
+        $validated = $request->validate($rules);
+
+        // Generate code automatically if not provided
+        if (empty($validated['code'])) {
+            $validated['code'] = generateUserCode();
+        }
+
+        $updateData = [
+            'name' => $validated['name'],
+            'email' => $validated['email'],
+            'phone' => $validated['phone'] ?? null,
+            'code' => $validated['code'],
+            'is_active' => $request->has('is_active') ? true : false,
+        ];
+
+        // Update password only if provided
+        if (!empty($validated['password'])) {
+            $updateData['password'] = Hash::make($validated['password']);
+        }
+
+        $user->update($updateData);
+
+        // Sync role (remove all roles and assign new one)
+        $role = Role::findOrFail($validated['role']);
+        $user->syncRoles([$role]);
 
         return redirect()->route('dashboard.users.index')->with('success', 'User updated successfully');
     }
 
     public function destroy(User $user)
     {
+        if ($redirect = checkPermission('users.delete')) {
+            return $redirect;
+        }
+
         // Prevent users from deleting themselves
         if ($user->id === Auth::id()) {
             return redirect()->route('dashboard.users.index')->with('error', 'You cannot delete your own account');
         }
-        
+
         $user->delete();
         return redirect()->route('dashboard.users.index')->with('success', 'User deleted successfully');
     }
@@ -102,8 +172,9 @@ class UserController extends Controller
      */
     public function updateProfile(Request $request)
     {
+        /** @var \App\Models\User $user */
         $user = Auth::user();
-        
+
         $validated = $request->validate([
             'name' => ['required','string','max:255'],
             'email' => ['required','email','unique:users,email,'.$user->id],
@@ -126,15 +197,16 @@ class UserController extends Controller
     }
 
     /**
-     * Reset user password (Super Admin only)
+     * Reset user password (only super admin can reset passwords)
      */
     public function resetPassword(Request $request, User $user)
     {
-        // Only super admin can reset passwords
         /** @var \App\Models\User|null $currentUser */
         $currentUser = Auth::user();
-        if (!$currentUser?->isSuperAdmin()) {
-            return response()->json(['error' => 'Unauthorized'], 403);
+
+        // Only super admin can reset passwords
+        if (!$currentUser?->hasRole('super_admin')) {
+            return response()->json(['error' => 'Unauthorized. Only super admin can reset passwords.'], 403);
         }
 
         $validated = $request->validate([

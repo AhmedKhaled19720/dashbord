@@ -147,3 +147,169 @@ if (!function_exists('isRTL')) {
         return getDirection() === 'rtl';
     }
 }
+
+if (!function_exists('dashboard_setting')) {
+    /**
+     * Get a dashboard setting value by key
+     *
+     * @param string $key
+     * @param mixed $default
+     * @return mixed
+     */
+    function dashboard_setting(string $key, $default = null)
+    {
+        return \App\Models\DashSetting::get($key, $default);
+    }
+}
+
+if (!function_exists('dashboard_logo')) {
+    /**
+     * Get dashboard logo path
+     *
+     * @param string $type 'sidebar' or 'auth'
+     * @return string
+     */
+    function dashboard_logo(string $type = 'sidebar'): string
+    {
+        $key = "logo.{$type}";
+        $logo = dashboard_setting($key, 'img/default.png');
+        
+        // Handle storage paths
+        if (strpos($logo, 'storage/') === 0) {
+            return asset($logo);
+        }
+        
+        if (strpos($logo, 'img/') === 0) {
+            return asset($logo);
+        }
+        
+        // If it's a storage path without 'storage/' prefix
+        if (strpos($logo, 'img/logos/') === 0) {
+            return asset('storage/' . $logo);
+        }
+        
+        return asset($logo);
+    }
+}
+
+if (!function_exists('dashboard_favicon')) {
+    /**
+     * Get dashboard favicon path
+     *
+     * @return string
+     */
+    function dashboard_favicon(): string
+    {
+        $favicon = dashboard_setting('favicon', 'img/default.png');
+        
+        // Handle storage paths
+        if (strpos($favicon, 'storage/') === 0) {
+            return asset($favicon);
+        }
+        
+        if (strpos($favicon, 'img/') === 0) {
+            return asset($favicon);
+        }
+        
+        // If it's a storage path without 'storage/' prefix
+        if (strpos($favicon, 'img/logos/') === 0) {
+            return asset('storage/' . $favicon);
+        }
+        
+        return asset($favicon);
+    }
+}
+
+if (!function_exists('dashboard_project_name')) {
+    /**
+     * Get dashboard project name
+     *
+     * @return string
+     */
+    function dashboard_project_name(): string
+    {
+        return dashboard_setting('project_name', config('app.name', 'Laravel'));
+    }
+}
+
+if (!function_exists('dashboard_copyright_link')) {
+    /**
+     * Get dashboard copyright link
+     *
+     * @return string
+     */
+    function dashboard_copyright_link(): string
+    {
+        return dashboard_setting('copyright.link', 'https://inote-tech.com/');
+    }
+}
+
+if (!function_exists('dashboard_copyright_text')) {
+    /**
+     * Get dashboard copyright text
+     *
+     * @return string
+     */
+    function dashboard_copyright_text(): string
+    {
+        return dashboard_setting('copyright.text', 'Inote');
+    }
+}
+
+if (!function_exists('dashboard_color')) {
+    /**
+     * Get dashboard color value
+     *
+     * @param string $colorName primary, secondary, success, info, warning, danger
+     * @return string
+     */
+    function dashboard_color(string $colorName): string
+    {
+        $defaults = [
+            'primary' => '#696cff',
+            'secondary' => '#8592a3',
+            'success' => '#71dd37',
+            'info' => '#03c3ec',
+            'warning' => '#ffab00',
+            'danger' => '#ff3e1d',
+        ];
+        
+        $key = "color.{$colorName}";
+        return dashboard_setting($key, $defaults[$colorName] ?? '#696cff');
+    }
+}
+
+if (!function_exists('dashboard_logo_dimensions')) {
+    /**
+     * Get recommended logo dimensions
+     *
+     * @param string $type 'sidebar', 'auth', or 'favicon'
+     * @return array ['width' => int, 'height' => int, 'description' => string]
+     */
+    function dashboard_logo_dimensions(string $type): array
+    {
+        $dimensions = [
+            'sidebar' => [
+                'width' => 98,
+                'height' => 60,
+                'description' => 'المقاس المفضل: 98x60 بكسل (أو نسبة 1.6:1)',
+            ],
+            'auth' => [
+                'width' => 246,
+                'height' => 150,
+                'description' => 'المقاس المفضل: 246x150 بكسل (أو نسبة 1.6:1)',
+            ],
+            'favicon' => [
+                'width' => 32,
+                'height' => 32,
+                'description' => 'المقاس المفضل: 32x32 بكسل (مربع)',
+            ],
+        ];
+
+        return $dimensions[$type] ?? [
+            'width' => 200,
+            'height' => 100,
+            'description' => 'المقاس المفضل: 200x100 بكسل',
+        ];
+    }
+}

@@ -12,10 +12,51 @@ use Spatie\Permission\Models\Role;
 class UserController extends Controller
 {
 
-    public function index()
+    public function index(Request $request)
     {
-        $users = User::latest()->paginate();
-        return view('dashboard.users.index', compact('users'));
+        if ($redirect = checkPermission('users.view')) {
+            return $redirect;
+        }
+
+        $query = User::query();
+
+        // Search filter
+        if ($request->filled('search')) {
+            $search = $request->search;
+            $query->where(function($q) use ($search) {
+                $q->where('name', 'like', "%{$search}%")
+                  ->orWhere('email', 'like', "%{$search}%")
+                  ->orWhere('code', 'like', "%{$search}%")
+                  ->orWhere('phone', 'like', "%{$search}%");
+            });
+        }
+
+        // Role filter
+        if ($request->filled('role')) {
+            $query->whereHas('roles', function($q) use ($request) {
+                $q->where('roles.id', $request->role);
+            });
+        }
+
+        // Status filter
+        if ($request->filled('status')) {
+            $query->where('is_active', $request->status);
+        }
+
+        // Date from filter
+        if ($request->filled('date_from')) {
+            $query->whereDate('created_at', '>=', $request->date_from);
+        }
+
+        // Date to filter
+        if ($request->filled('date_to')) {
+            $query->whereDate('created_at', '<=', $request->date_to);
+        }
+
+        $users = $query->latest()->paginate()->appends($request->query());
+        $roles = Role::orderBy('name')->get();
+
+        return view('dashboard.users.index', compact('users', 'roles'));
     }
 
     public function create()
@@ -74,6 +115,10 @@ class UserController extends Controller
 
     public function show(User $user)
     {
+        if ($redirect = checkPermission('users.view')) {
+            return $redirect;
+        }
+
         return view('dashboard.users.show', compact('user'));
     }
 

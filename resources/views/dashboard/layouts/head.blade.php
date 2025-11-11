@@ -4,12 +4,12 @@
   content="width=device-width, initial-scale=1.0, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0" />
 <meta name="csrf-token" content="{{ csrf_token() }}">
 
-<title>Demo: Dashboard - Analytics | Sneat - Bootstrap Dashboard FREE</title>
+<title>{{ dashboard_project_name() }} - Dashboard</title>
 
 <meta name="description" content="" />
 
 <!-- Favicon -->
-<link rel="icon" type="image/x-icon" href="../assets/img/favicon/favicon.ico" />
+<link rel="icon" type="image/x-icon" href="{{ dashboard_favicon() }}" />
 
 <!-- Fonts -->
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -32,9 +32,29 @@
 <link rel="stylesheet" href="{{asset('css/demo.css')}}" />
 <link rel="stylesheet" href="{{asset('css/dark-theme.css')}}" />
 <link rel="stylesheet" href="{{asset('css/notifications.css')}}" />
+<link rel="stylesheet" href="{{asset('css/dashboard-theme.css')}}" />
 @if(isRTL())
 <link rel="stylesheet" href="{{asset('css/rtl.css')}}" />
 @endif
+
+<!-- Dynamic Theme Colors -->
+<style>
+    :root {
+        --bs-primary: {{ dashboard_color('primary') }};
+        --bs-secondary: {{ dashboard_color('secondary') }};
+        --bs-success: {{ dashboard_color('success') }};
+        --bs-info: {{ dashboard_color('info') }};
+        --bs-warning: {{ dashboard_color('warning') }};
+        --bs-danger: {{ dashboard_color('danger') }};
+    }
+    
+    /* Force accent-color for all select elements */
+    .form-select,
+    select.form-select,
+    select {
+        accent-color: {{ dashboard_color('secondary') }} !important;
+    }
+</style>
 
 <!-- Vendors CSS -->
 

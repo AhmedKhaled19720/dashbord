@@ -1,0 +1,75 @@
+/* Dashboard Theme Colors - Dynamic CSS Variables */
+/* These colors are set dynamically from dashboard settings */
+
+:root {
+    --dashboard-primary: #696cff;
+    --dashboard-secondary: #8592a3;
+    --dashboard-success: #71dd37;
+    --dashboard-info: #03c3ec;
+    --dashboard-warning: #ffab00;
+    --dashboard-danger: #ff3e1d;
+}
+
+/* Override Bootstrap primary color if needed */
+/* Note: This will be applied via inline styles in head.blade.php for better control */
+
+/* Select dropdown - Use accent-color for hover and selection */
+.form-select {
+    accent-color: var(--bs-secondary) !important;
+}
+
+/* Select dropdown selection color */
+.form-select option:checked,
+.form-select option[selected] {
+    background-color: var(--bs-primary) !important;
+    color: #fff !important;
+}
+
+/* Select dropdown hover and focus */
+.form-select:hover {
+    border-color: var(--bs-secondary) !important;
+}
+
+.form-select:focus {
+    border-color: var(--bs-primary) !important;
+    box-shadow: 0 0 0 0.2rem rgba(var(--bs-primary-rgb), 0.25) !important;
+}
+
+/* Select dropdown option styles - Force override browser defaults */
+select.form-select option {
+    background-color: #fff !important;
+    color: var(--bs-body-color) !important;
+}
+
+select.form-select option:checked,
+select.form-select option[selected] {
+    background-color: var(--bs-primary) !important;
+    color: #fff !important;
+}
+
+/* Force hover color with maximum specificity - Use secondary for hover */
+select.form-select option:hover,
+.form-select option:hover,
+option:hover {
+    background-color: var(--bs-secondary) !important;
+    background: var(--bs-secondary) !important;
+    color: #fff !important;
+}
+
+/* For WebKit browsers (Chrome, Safari, Edge) - Force override */
+select.form-select option:focus,
+select.form-select option:active,
+.form-select option:focus,
+.form-select option:active {
+    background-color: var(--bs-secondary) !important;
+    background: var(--bs-secondary) !important;
+    color: #fff !important;
+}
+
+/* Additional override for all browsers */
+select option:hover {
+    background-color: var(--bs-secondary) !important;
+    background: var(--bs-secondary) !important;
+    color: #fff !important;
+}
+

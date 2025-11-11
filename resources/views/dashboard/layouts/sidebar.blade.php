@@ -4,7 +4,10 @@
         <a href="{{ url('') }}" class="app-brand-link">
             <span class="app-brand-logo demo">
                 <span class="text-primary">
-                    <img src="{{ asset('img/default.png') }}" alt="Logo" width="98" height="60">
+                    @php
+                        $sidebarDims = dashboard_logo_dimensions('sidebar');
+                    @endphp
+                    <img src="{{ dashboard_logo('sidebar') }}" alt="Logo" width="{{ $sidebarDims['width'] }}" height="{{ $sidebarDims['height'] }}">
                 </span>
             </span>
 
@@ -28,19 +31,21 @@
             </a>
         </li>
         <!-- Users -->
-        <li class="menu-item {{ request()->routeIs('users.*') ? 'active open' : '' }}">
-            <a href="javascript:void(0);" class="menu-link menu-toggle">
-                <i class="menu-icon tf-icons bx bx-user"></i>
-                <div class="text-truncate">{{ __('Users') }}</div>
-            </a>
-            <ul class="menu-sub">
-                <li class="menu-item {{ request()->routeIs('users.index') ? 'active' : '' }}">
-                    <a href="{{ route('dashboard.users.index') }}" class="menu-link">
-                        <div class="text-truncate">{{ __('Users') }}</div>
-                    </a>
-                </li>
-            </ul>
-        </li>
+        @can('users.view')
+            <li class="menu-item {{ request()->routeIs('users.*') ? 'active open' : '' }}">
+                <a href="javascript:void(0);" class="menu-link menu-toggle">
+                    <i class="menu-icon tf-icons bx bx-user"></i>
+                    <div class="text-truncate">{{ __('Users') }}</div>
+                </a>
+                <ul class="menu-sub">
+                    <li class="menu-item {{ request()->routeIs('users.index') ? 'active' : '' }}">
+                        <a href="{{ route('dashboard.users.index') }}" class="menu-link">
+                            <div class="text-truncate">{{ __('Users') }}</div>
+                        </a>
+                    </li>
+                </ul>
+            </li>
+        @endcan
         <!-- Roles & Permissions -->
         @canany(['roles.view', 'permissions.view'])
             <li
@@ -67,6 +72,15 @@
                 </ul>
             </li>
         @endcanany
+        <!-- Settings (Super Admin Only) -->
+        @if(auth()->user()->hasRole('super_admin'))
+            <li class="menu-item {{ request()->routeIs('settings.*') ? 'active' : '' }}">
+                <a href="{{ route('dashboard.settings.index') }}" class="menu-link">
+                    <i class="menu-icon tf-icons bx bx-cog"></i>
+                    <div class="text-truncate">{{ __('Settings') }}</div>
+                </a>
+            </li>
+        @endif
     </ul>
 </aside>
 <!-- / Menu -->

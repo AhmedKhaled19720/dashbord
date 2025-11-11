@@ -17,7 +17,7 @@
                     <span class="vr"></span>
                     <i class="bx bx-chevron-down"></i>
                 </a>
-                <ul class="dropdown-menu dropdown-menu-end" style="min-width: auto; width: auto;">
+                <ul class="dropdown-menu">
                     <li>
                         <a class="dropdown-item d-flex align-items-center {{ getCurrentLocale() === 'en' ? 'active' : '' }}"
                             href="{{ route('dashboard.language.switch', 'en') }}"
@@ -58,7 +58,7 @@
                     <i class="icon-base bx bx-bell icon-md"></i>
                     <span class="badge rounded-pill badge-notifications bg-danger">5</span>
                 </a>
-                <ul class="dropdown-menu dropdown-menu-end py-0" style="width: 25rem;">
+                <ul class="dropdown-menu dropdown-menu-end py-0">
                     <li class="dropdown-menu-header border-bottom">
                         <div class="dropdown-header d-flex align-items-center py-3">
                             <h5 class="text-body mb-0 me-auto">{{ __('Notifications') }}</h5>
@@ -221,21 +221,7 @@
                     </li>
                     <li>
                         <a class="dropdown-item" href="{{ route('dashboard.users.profile') }}">
-                            <i class="icon-base bx bx-user icon-md me-3"></i><span>My Profile</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a class="dropdown-item" href="#">
-                            <i class="icon-base bx bx-cog icon-md me-3"></i><span>Settings</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a class="dropdown-item" href="#">
-                            <span class="d-flex align-items-center align-middle">
-                                <i class="flex-shrink-0 icon-base bx bx-credit-card icon-md me-3"></i><span
-                                    class="flex-grow-1 align-middle">Billing Plan</span>
-                                <span class="flex-shrink-0 badge rounded-pill bg-danger">4</span>
-                            </span>
+                            <i class="icon-base bx bx-user icon-md me-3"></i><span>{{ __('My Profile') }}</span>
                         </a>
                     </li>
                     <li>
@@ -246,7 +232,7 @@
                             @csrf
                             <button type="submit" class="dropdown-item">
                                 <i class="icon-base bx bx-power-off icon-md me-3"></i>
-                                <span>Log Out</span>
+                                <span>{{ __('Log Out') }}</span>
                             </button>
                         </form>
 

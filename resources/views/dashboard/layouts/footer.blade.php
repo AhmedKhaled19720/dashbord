@@ -9,7 +9,7 @@
             document.write(new Date().getFullYear());
           </script>
           , made with ❤️ by
-          <a href="https://inote-tech.com/" target="_blank" class="footer-link">Inote</a>
+          <a href="{{ dashboard_copyright_link() }}" target="_blank" class="footer-link">{{ dashboard_copyright_text() }}</a>
         </div>
        
       </div>

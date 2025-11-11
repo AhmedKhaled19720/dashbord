@@ -2,13 +2,25 @@
 @section('title', 'Permissions')
 
 @section('breadcrumb')
-    <nav aria-label="breadcrumb">
-        <ol class="breadcrumb">
+    <nav aria-label="breadcrumb" class="d-flex justify-content-between align-items-center mb-3">
+        <ol class="breadcrumb mb-0">
             <li class="breadcrumb-item">
                 <a href="{{ route('dashboard.home') }}">{{ __('Dashboard') }}</a>
             </li>
             <li class="breadcrumb-item active">{{ __('Permissions') }}</li>
         </ol>
+        <button type="button" 
+                class="btn btn-sm btn-outline-primary d-flex align-items-center gap-1" 
+                data-bs-toggle="collapse" 
+                data-bs-target="#filtersCollapse" 
+                aria-expanded="{{ request()->has('search') ? 'true' : 'false' }}"
+                id="filtersToggle">
+            <i class="bx bx-filter-alt"></i>
+            <span>{{ __('Filters') }}</span>
+            @if(request()->has('search'))
+                <span class="badge bg-primary ms-1">{{ __('Active') }}</span>
+            @endif
+        </button>
     </nav>
 @endsection
 
@@ -26,6 +38,8 @@
             <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
         </div>
     @endif
+
+    @include('dashboard.permissions.filters')
 
     <div class="row">
         <div class="col-12">

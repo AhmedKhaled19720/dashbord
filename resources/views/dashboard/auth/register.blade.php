@@ -7,12 +7,12 @@
     <meta name="viewport"
         content="width=device-width, initial-scale=1.0, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0" />
 
-    <title>{{ config('app.name') }} - {{ __('Register') }}</title>
+    <title>{{ dashboard_project_name() }} - {{ __('Register') }}</title>
 
     <meta name="description" content="" />
 
     <!-- Favicon -->
-    <link rel="icon" type="image/x-icon" href="{{ asset('img/default.png') }}" />
+    <link rel="icon" type="image/x-icon" href="{{ dashboard_favicon() }}" />
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -28,6 +28,19 @@
 
     <link rel="stylesheet" href="{{ asset('vendor/css/core.css') }}" />
     <link rel="stylesheet" href="{{ asset('css/demo.css') }}" />
+    <link rel="stylesheet" href="{{ asset('css/dashboard-theme.css') }}" />
+
+    <!-- Dynamic Theme Colors -->
+    <style>
+        :root {
+            --bs-primary: {{ dashboard_color('primary') }};
+            --bs-secondary: {{ dashboard_color('secondary') }};
+            --bs-success: {{ dashboard_color('success') }};
+            --bs-info: {{ dashboard_color('info') }};
+            --bs-warning: {{ dashboard_color('warning') }};
+            --bs-danger: {{ dashboard_color('danger') }};
+        }
+    </style>
 
     <!-- Vendors CSS -->
 
@@ -62,8 +75,11 @@
                             <a href="{{ url('') }}" class="app-brand-link gap-2">
                                 <span class="app-brand-logo demo">
                                     <span class="text-primary">
-                                        <img src="{{ asset('img/default.png') }}" alt="Logo" width="246"
-                                            height="150">
+                                        @php
+                                            $authDims = dashboard_logo_dimensions('auth');
+                                        @endphp
+                                        <img src="{{ dashboard_logo('auth') }}" alt="Logo" width="{{ $authDims['width'] }}"
+                                            height="{{ $authDims['height'] }}">
                                     </span>
                                 </span>
 

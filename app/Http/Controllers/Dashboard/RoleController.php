@@ -14,9 +14,26 @@ class RoleController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
-        $roles = Role::with('permissions')->withCount('permissions')->latest()->paginate(15);
+        $query = Role::with('permissions')->withCount('permissions');
+
+        // Search filter
+        if ($request->filled('search')) {
+            $query->where('name', 'like', "%{$request->search}%");
+        }
+
+        // Date from filter
+        if ($request->filled('date_from')) {
+            $query->whereDate('created_at', '>=', $request->date_from);
+        }
+
+        // Date to filter
+        if ($request->filled('date_to')) {
+            $query->whereDate('created_at', '<=', $request->date_to);
+        }
+
+        $roles = $query->latest()->paginate(15)->appends($request->query());
         return view('dashboard.roles.index', compact('roles'));
     }
 

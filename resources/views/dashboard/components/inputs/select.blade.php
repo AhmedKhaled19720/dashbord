@@ -10,6 +10,7 @@
     $class = $class ?? '';
     $helpText = $helpText ?? '';
     $id = $id ?? $name;
+    $style = $style ?? '';
 @endphp
 
 <div class="{{ $width }}">
@@ -25,6 +26,7 @@
         name="{{ $name }}{{ $multiple ? '[]' : '' }}"
         {{ $multiple ? 'multiple' : '' }}
         {{ $isRequired ? 'required' : '' }}
+        @if($style) style="{{ $style }}" @endif
     >
         @if($placeholder && !$multiple)
             <option value="">{{ $placeholder }}</option>

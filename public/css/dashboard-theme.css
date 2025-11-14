@@ -35,41 +35,120 @@
     box-shadow: 0 0 0 0.2rem rgba(var(--bs-primary-rgb), 0.25) !important;
 }
 
-/* Select dropdown option styles - Force override browser defaults */
-select.form-select option {
+/* Select dropdown option styles - Force override browser defaults - Light theme only */
+:root:not([data-bs-theme="dark"]) select.form-select option {
     background-color: #fff !important;
     color: var(--bs-body-color) !important;
 }
 
-select.form-select option:checked,
-select.form-select option[selected] {
+:root:not([data-bs-theme="dark"]) select.form-select option:checked,
+:root:not([data-bs-theme="dark"]) select.form-select option[selected] {
     background-color: var(--bs-primary) !important;
     color: #fff !important;
 }
 
-/* Force hover color with maximum specificity - Use secondary for hover */
-select.form-select option:hover,
-.form-select option:hover,
-option:hover {
+/* Force hover color with maximum specificity - Use secondary for hover - Light theme only */
+:root:not([data-bs-theme="dark"]) select.form-select option:hover,
+:root:not([data-bs-theme="dark"]) .form-select option:hover,
+:root:not([data-bs-theme="dark"]) option:hover {
     background-color: var(--bs-secondary) !important;
     background: var(--bs-secondary) !important;
     color: #fff !important;
 }
 
-/* For WebKit browsers (Chrome, Safari, Edge) - Force override */
-select.form-select option:focus,
-select.form-select option:active,
-.form-select option:focus,
-.form-select option:active {
+/* For WebKit browsers (Chrome, Safari, Edge) - Force override - Light theme only */
+:root:not([data-bs-theme="dark"]) select.form-select option:focus,
+:root:not([data-bs-theme="dark"]) select.form-select option:active,
+:root:not([data-bs-theme="dark"]) .form-select option:focus,
+:root:not([data-bs-theme="dark"]) .form-select option:active {
     background-color: var(--bs-secondary) !important;
     background: var(--bs-secondary) !important;
     color: #fff !important;
 }
 
-/* Additional override for all browsers */
-select option:hover {
+/* Additional override for all browsers - Light theme only */
+:root:not([data-bs-theme="dark"]) select option:hover {
     background-color: var(--bs-secondary) !important;
     background: var(--bs-secondary) !important;
     color: #fff !important;
+}
+
+/* Buttons - Light Theme */
+:root:not([data-bs-theme="dark"]) .btn-primary {
+    box-shadow: 0 0.125rem 0.25rem 0 color-mix(in sRGB, var(--bs-primary) 40%, transparent);
+    transition: all 0.2s ease-in-out;
+}
+
+:root:not([data-bs-theme="dark"]) .btn-primary:hover {
+    box-shadow: 0 0.25rem 0.5rem 0 color-mix(in sRGB, var(--bs-primary) 50%, transparent);
+    transform: translateY(-1px);
+}
+
+:root:not([data-bs-theme="dark"]) .btn-primary:active,
+:root:not([data-bs-theme="dark"]) .btn-primary:focus {
+    box-shadow: 0 0.125rem 0.25rem 0 color-mix(in sRGB, var(--bs-primary) 40%, transparent);
+}
+
+:root:not([data-bs-theme="dark"]) .btn-outline-primary {
+    box-shadow: 0 0.125rem 0.25rem 0 color-mix(in sRGB, var(--bs-primary) 20%, transparent);
+    transition: all 0.2s ease-in-out;
+}
+
+:root:not([data-bs-theme="dark"]) .btn-outline-primary:hover {
+    box-shadow: 0 0.25rem 0.5rem 0 color-mix(in sRGB, var(--bs-primary) 50%, transparent);
+    transform: translateY(-1px);
+}
+
+:root:not([data-bs-theme="dark"]) .btn-outline-primary:active,
+:root:not([data-bs-theme="dark"]) .btn-outline-primary:focus {
+    box-shadow: 0 0.125rem 0.25rem 0 color-mix(in sRGB, var(--bs-primary) 40%, transparent);
+}
+
+/* Breadcrumbs - Light Theme */
+:root:not([data-bs-theme="dark"]) .breadcrumb-item a {
+    color: var(--bs-primary);
+    transition: color 0.2s ease-in-out;
+}
+
+:root:not([data-bs-theme="dark"]) .breadcrumb-item a:hover,
+:root:not([data-bs-theme="dark"]) .breadcrumb-item a:focus {
+    color: color-mix(in sRGB, #000 20%, var(--bs-primary)) !important;
+}
+
+/* Sidebar Menu Link Hover - Light Theme */
+:root:not([data-bs-theme="dark"]) .menu-item > .menu-link:hover,
+:root:not([data-bs-theme="dark"]) .menu-item > .menu-link:focus {
+    color: var(--bs-primary) !important;
+}
+
+:root:not([data-bs-theme="dark"]) .menu-sub .menu-item > .menu-link:hover,
+:root:not([data-bs-theme="dark"]) .menu-sub .menu-item > .menu-link:focus {
+    color: var(--bs-primary) !important;
+}
+
+/* Sidebar Menu Link Active - Light Theme */
+:root:not([data-bs-theme="dark"]) .menu-item.active > .menu-link {
+    color: var(--bs-primary) !important;
+}
+
+:root:not([data-bs-theme="dark"]) .menu-item.open > .menu-link,
+:root:not([data-bs-theme="dark"]) .menu-item.active.open > .menu-link {
+    color: var(--bs-primary) !important;
+}
+
+:root:not([data-bs-theme="dark"]) .menu-item.open > .menu-link.menu-toggle,
+:root:not([data-bs-theme="dark"]) .menu-item.active.open > .menu-link.menu-toggle {
+    color: var(--bs-primary) !important;
+}
+
+:root:not([data-bs-theme="dark"]) .menu-item.open > .menu-link .menu-icon,
+:root:not([data-bs-theme="dark"]) .menu-item.active.open > .menu-link .menu-icon,
+:root:not([data-bs-theme="dark"]) .menu-item.open > .menu-link .text-truncate,
+:root:not([data-bs-theme="dark"]) .menu-item.active.open > .menu-link .text-truncate {
+    color: var(--bs-primary) !important;
+}
+
+:root:not([data-bs-theme="dark"]) .menu-sub .menu-item.active > .menu-link {
+    color: var(--bs-primary) !important;
 }
 

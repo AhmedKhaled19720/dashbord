@@ -313,3 +313,27 @@ if (!function_exists('dashboard_logo_dimensions')) {
         ];
     }
 }
+
+if (!function_exists('createNotification')) {
+    /**
+     * Create a notification
+     *
+     * @param string $type Notification type (e.g., 'contact_form', 'system')
+     * @param string $title Notification title
+     * @param string $message Notification message
+     * @param array|null $data Additional data (e.g., ['name' => 'John', 'email' => 'john@example.com'])
+     * @param int|null $userId User ID (null for general notifications)
+     * @return \App\Models\Notification
+     */
+    function createNotification(string $type, string $title, string $message, ?array $data = null, ?int $userId = null): \App\Models\Notification
+    {
+        return \App\Models\Notification::create([
+            'type' => $type,
+            'title' => $title,
+            'message' => $message,
+            'data' => $data,
+            'user_id' => $userId,
+            'is_read' => false,
+        ]);
+    }
+}

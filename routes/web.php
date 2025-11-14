@@ -5,8 +5,21 @@ use App\Http\Controllers\Dashboard\UserController;
 use App\Http\Controllers\Dashboard\RoleController;
 use App\Http\Controllers\Dashboard\PermissionController;
 use App\Http\Controllers\Dashboard\SettingsController;
+use App\Http\Controllers\Dashboard\SocialMediaController;
+use App\Http\Controllers\Dashboard\NotificationController;
+use App\Http\Controllers\Dashboard\VisitorController;
+use App\Http\Controllers\Dashboard\ActivityLogController;
 use App\Http\Controllers\TranslationController;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
+
+// Redirect root path to dashboard
+Route::get('/', function () {
+    if (Auth::check()) {
+        return redirect()->route('dashboard.home');
+    }
+    return redirect()->route('dashboard.login');
+});
 
 // Route alias for 'login' to support Laravel's default middleware expectations
 Route::get('/login', function () {
@@ -54,6 +67,27 @@ Route::prefix('dashboard')->name('dashboard.')->group(function () {
         Route::get('/settings', [SettingsController::class, 'index'])->name('settings.index');
         Route::put('/settings', [SettingsController::class, 'update'])->name('settings.update');
         Route::post('/settings/upload-logo', [SettingsController::class, 'uploadLogo'])->name('settings.upload-logo');
+
+        // Social Media (Super Admin only)
+        Route::get('/social-media', [SocialMediaController::class, 'index'])->name('social-media.index');
+        Route::put('/social-media', [SocialMediaController::class, 'update'])->name('social-media.update');
+
+        // Notifications
+        Route::get('/notifications', [NotificationController::class, 'index'])->name('notifications.index');
+        Route::get('/notifications/{notification}', [NotificationController::class, 'show'])->name('notifications.show');
+        Route::post('/notifications/{notification}/mark-read', [NotificationController::class, 'markAsRead'])->name('notifications.mark-read');
+        Route::post('/notifications/mark-all-read', [NotificationController::class, 'markAllAsRead'])->name('notifications.mark-all-read');
+        Route::delete('/notifications/{notification}', [NotificationController::class, 'destroy'])->name('notifications.destroy');
+        Route::get('/notifications/unread-count', [NotificationController::class, 'getUnreadCount'])->name('notifications.unread-count');
+        Route::get('/notifications/recent', [NotificationController::class, 'getRecent'])->name('notifications.recent');
+
+        // Visitors (Super Admin only)
+        Route::get('/visitors', [VisitorController::class, 'index'])->name('visitors.index');
+        Route::get('/visitors/{ip}', [VisitorController::class, 'show'])->name('visitors.show');
+
+        // Activity Logs (Super Admin only)
+        Route::get('/activity-logs', [ActivityLogController::class, 'index'])->name('activity-logs.index');
+        Route::get('/activity-logs/{activityLog}', [ActivityLogController::class, 'show'])->name('activity-logs.show');
     });
 
     // Translation scanning routes

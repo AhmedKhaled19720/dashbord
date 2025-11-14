@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Dashboard;
 
 use App\Http\Controllers\Controller;
 use App\Models\DashSetting;
+use App\Models\MasterData;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
@@ -18,7 +19,7 @@ class SettingsController extends Controller
     {
         /** @var \App\Models\User|null $user */
         $user = Auth::user();
-        
+
         if (!$user || !$user->hasRole('super_admin')) {
             return redirect()->route('dashboard.home')
                 ->with('error', __('You do not have permission to access this page.'));
@@ -37,7 +38,7 @@ class SettingsController extends Controller
     {
         /** @var \App\Models\User|null $user */
         $user = Auth::user();
-        
+
         if (!$user || !$user->hasRole('super_admin')) {
             return redirect()->route('dashboard.home')
                 ->with('error', __('You do not have permission to perform this action.'));
@@ -50,7 +51,7 @@ class SettingsController extends Controller
 
         foreach ($validated['settings'] as $key => $value) {
             $setting = DashSetting::where('key', $key)->first();
-            
+
             if ($setting) {
                 // Validate based on type
                 if ($setting->type === 'url' && $value) {
@@ -86,7 +87,7 @@ class SettingsController extends Controller
     {
         /** @var \App\Models\User|null $user */
         $user = Auth::user();
-        
+
         if (!$user || !$user->hasRole('super_admin')) {
             return response()->json([
                 'success' => false,

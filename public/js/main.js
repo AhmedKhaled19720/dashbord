@@ -453,6 +453,7 @@ if (menuInnerContainer.length > 0 && menuInnerShadow) {
     });
 
     // Inject style for option hover (use secondary color) with maximum specificity
+    // Only apply to light theme, not dark theme
     if (rgb) {
     // Remove existing style if any
     const existingStyle = document.getElementById('select-hover-style');
@@ -463,27 +464,27 @@ if (menuInnerContainer.length > 0 && menuInnerShadow) {
     const style = document.createElement('style');
     style.id = 'select-hover-style';
     style.textContent = `
-    /* Maximum specificity for option hover */
-    select.form-select option:hover,
-    select option:hover,
-    .form-select option:hover,
-    option:hover {
+    /* Maximum specificity for option hover - Light theme only */
+    :root:not([data-bs-theme="dark"]) select.form-select option:hover,
+    :root:not([data-bs-theme="dark"]) select option:hover,
+    :root:not([data-bs-theme="dark"]) .form-select option:hover,
+    :root:not([data-bs-theme="dark"]) option:hover {
     background-color: ${secondaryColor} !important;
     background: ${secondaryColor} !important;
     color: #fff !important;
     }
-    select.form-select option:focus,
-    select option:focus,
-    .form-select option:focus,
-    option:focus {
+    :root:not([data-bs-theme="dark"]) select.form-select option:focus,
+    :root:not([data-bs-theme="dark"]) select option:focus,
+    :root:not([data-bs-theme="dark"]) .form-select option:focus,
+    :root:not([data-bs-theme="dark"]) option:focus {
     background-color: ${secondaryColor} !important;
     background: ${secondaryColor} !important;
     color: #fff !important;
     }
-    select.form-select option:active,
-    select option:active,
-    .form-select option:active,
-    option:active {
+    :root:not([data-bs-theme="dark"]) select.form-select option:active,
+    :root:not([data-bs-theme="dark"]) select option:active,
+    :root:not([data-bs-theme="dark"]) .form-select option:active,
+    :root:not([data-bs-theme="dark"]) option:active {
     background-color: ${secondaryColor} !important;
     background: ${secondaryColor} !important;
     color: #fff !important;

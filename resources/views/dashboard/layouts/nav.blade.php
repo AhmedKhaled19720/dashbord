@@ -53,131 +53,67 @@
             <!--/ Theme toggle -->
 
             <!-- Notifications -->
+            @php
+                $unreadNotifications = \App\Models\Notification::unread()->orderBy('created_at', 'desc')->limit(10)->get();
+                $unreadCount = \App\Models\Notification::unread()->count();
+            @endphp
             <li class="nav-item navbar-dropdown dropdown-notifications dropdown">
                 <a class="nav-link dropdown-toggle hide-arrow p-2 rounded-circle border d-flex align-items-center justify-content-center position-relative" href="javascript:void(0);" data-bs-toggle="dropdown" aria-expanded="false">
                     <i class="icon-base bx bx-bell icon-md"></i>
-                    <span class="badge rounded-pill badge-notifications bg-danger">5</span>
+                    @if($unreadCount > 0)
+                        <span class="badge rounded-pill badge-notifications bg-danger" id="notification-badge">{{ $unreadCount > 99 ? '99+' : $unreadCount }}</span>
+                    @endif
                 </a>
-                <ul class="dropdown-menu dropdown-menu-end py-0">
+                <ul class="dropdown-menu dropdown-menu-end py-0" style="width: 350px;">
                     <li class="dropdown-menu-header border-bottom">
                         <div class="dropdown-header d-flex align-items-center py-3">
                             <h5 class="text-body mb-0 me-auto">{{ __('Notifications') }}</h5>
-                            <a href="javascript:void(0)" class="dropdown-notifications-all text-body" data-bs-toggle="tooltip" data-bs-placement="top" title="{{ __('Mark all as read') }}">
-                                <i class="bx fs-4 bx-envelope-open"></i>
-                            </a>
+                            @if($unreadCount > 0)
+                                <form action="{{ route('dashboard.notifications.mark-all-read') }}" method="POST" class="d-inline">
+                                    @csrf
+                                    @method('POST')
+                                    <button type="submit" class="btn btn-link text-body p-0 border-0" data-bs-toggle="tooltip" data-bs-placement="top" title="{{ __('Mark all as read') }}">
+                                        <i class="bx fs-4 bx-envelope-open"></i>
+                                    </button>
+                                </form>
+                            @endif
                         </div>
                     </li>
                     <li class="dropdown-notifications-list scrollable-container">
                         <ul class="list-group list-group-flush">
-                            <li class="list-group-item list-group-item-action dropdown-notifications-item">
-                                <div class="d-flex">
-                                    <div class="flex-shrink-0 me-3">
-                                        <div class="avatar">
-                                            <span class="avatar-initial rounded-circle bg-label-primary">
-                                                <i class="bx bx-user"></i>
-                                            </span>
-                                        </div>
-                                    </div>
-                                    <div class="flex-grow-1">
-                                        <h6 class="mb-1">{{ __('New User Registered') }}</h6>
-                                        <p class="mb-0">{{ __('A new user has registered in the system') }}</p>
-                                        <small class="text-body-secondary">{{ __('2 minutes ago') }}</small>
-                                    </div>
-                                    <div class="flex-shrink-0 dropdown-notifications-archive">
-                                        <a href="javascript:void(0)" class="dropdown-notifications-archive-icon">
-                                            <i class="bx bx-x"></i>
+                            @if($unreadNotifications->count() > 0)
+                                @foreach($unreadNotifications as $notification)
+                                    <li class="list-group-item list-group-item-action dropdown-notifications-item {{ !$notification->is_read ? 'bg-light' : '' }}">
+                                        <a href="{{ route('dashboard.notifications.show', $notification) }}" class="text-decoration-none text-body">
+                                            <div class="d-flex">
+                                                <div class="flex-shrink-0 me-3">
+                                                    <div class="avatar">
+                                                        <span class="avatar-initial rounded-circle {{ $notification->type === 'contact_form' ? 'bg-label-primary' : 'bg-label-info' }}">
+                                                            <i class="bx {{ $notification->type === 'contact_form' ? 'bx-envelope' : 'bx-info-circle' }}"></i>
+                                                        </span>
+                                                    </div>
+                                                </div>
+                                                <div class="flex-grow-1">
+                                                    <h6 class="mb-1 {{ !$notification->is_read ? 'fw-bold' : '' }}">{{ $notification->title }}</h6>
+                                                    <p class="mb-0 text-muted small">{{ Str::limit($notification->message, 50) }}</p>
+                                                    <small class="text-body-secondary">{{ $notification->created_at->diffForHumans() }}</small>
+                                                </div>
+                                            </div>
                                         </a>
+                                    </li>
+                                @endforeach
+                            @else
+                                <li class="list-group-item">
+                                    <div class="text-center py-3">
+                                        <i class="bx bx-bell-off fs-4 text-muted"></i>
+                                        <p class="text-muted mb-0 mt-2">{{ __('No new notifications') }}</p>
                                     </div>
-                                </div>
-                            </li>
-                            <li class="list-group-item list-group-item-action dropdown-notifications-item">
-                                <div class="d-flex">
-                                    <div class="flex-shrink-0 me-3">
-                                        <div class="avatar">
-                                            <span class="avatar-initial rounded-circle bg-label-success">
-                                                <i class="bx bx-check-circle"></i>
-                                            </span>
-                                        </div>
-                                    </div>
-                                    <div class="flex-grow-1">
-                                        <h6 class="mb-1">{{ __('Order Completed') }}</h6>
-                                        <p class="mb-0">{{ __('Your order #12345 has been completed') }}</p>
-                                        <small class="text-body-secondary">{{ __('5 minutes ago') }}</small>
-                                    </div>
-                                    <div class="flex-shrink-0 dropdown-notifications-archive">
-                                        <a href="javascript:void(0)" class="dropdown-notifications-archive-icon">
-                                            <i class="bx bx-x"></i>
-                                        </a>
-                                    </div>
-                                </div>
-                            </li>
-                            <li class="list-group-item list-group-item-action dropdown-notifications-item">
-                                <div class="d-flex">
-                                    <div class="flex-shrink-0 me-3">
-                                        <div class="avatar">
-                                            <span class="avatar-initial rounded-circle bg-label-warning">
-                                                <i class="bx bx-error"></i>
-                                            </span>
-                                        </div>
-                                    </div>
-                                    <div class="flex-grow-1">
-                                        <h6 class="mb-1">{{ __('System Alert') }}</h6>
-                                        <p class="mb-0">{{ __('High CPU usage detected on server') }}</p>
-                                        <small class="text-body-secondary">{{ __('10 minutes ago') }}</small>
-                                    </div>
-                                    <div class="flex-shrink-0 dropdown-notifications-archive">
-                                        <a href="javascript:void(0)" class="dropdown-notifications-archive-icon">
-                                            <i class="bx bx-x"></i>
-                                        </a>
-                                    </div>
-                                </div>
-                            </li>
-                            <li class="list-group-item list-group-item-action dropdown-notifications-item">
-                                <div class="d-flex">
-                                    <div class="flex-shrink-0 me-3">
-                                        <div class="avatar">
-                                            <span class="avatar-initial rounded-circle bg-label-info">
-                                                <i class="bx bx-info-circle"></i>
-                                            </span>
-                                        </div>
-                                    </div>
-                                    <div class="flex-grow-1">
-                                        <h6 class="mb-1">{{ __('New Message') }}</h6>
-                                        <p class="mb-0">{{ __('You have received a new message from John Doe') }}</p>
-                                        <small class="text-body-secondary">{{ __('1 hour ago') }}</small>
-                                    </div>
-                                    <div class="flex-shrink-0 dropdown-notifications-archive">
-                                        <a href="javascript:void(0)" class="dropdown-notifications-archive-icon">
-                                            <i class="bx bx-x"></i>
-                                        </a>
-                                    </div>
-                                </div>
-                            </li>
-                            <li class="list-group-item list-group-item-action dropdown-notifications-item">
-                                <div class="d-flex">
-                                    <div class="flex-shrink-0 me-3">
-                                        <div class="avatar">
-                                            <span class="avatar-initial rounded-circle bg-label-danger">
-                                                <i class="bx bx-error-circle"></i>
-                                            </span>
-                                        </div>
-                                    </div>
-                                    <div class="flex-grow-1">
-                                        <h6 class="mb-1">{{ __('Payment Failed') }}</h6>
-                                        <p class="mb-0">{{ __('Payment for invoice #67890 has failed') }}</p>
-                                        <small class="text-body-secondary">{{ __('2 hours ago') }}</small>
-                                    </div>
-                                    <div class="flex-shrink-0 dropdown-notifications-archive">
-                                        <a href="javascript:void(0)" class="dropdown-notifications-archive-icon">
-                                            <i class="bx bx-x"></i>
-                                        </a>
-                                    </div>
-                                </div>
-                            </li>
+                                </li>
+                            @endif
                         </ul>
                     </li>
                     <li class="dropdown-menu-footer border-top">
-                        <a href="javascript:void(0)" class="dropdown-item d-flex justify-content-center p-3">
+                        <a href="{{ route('dashboard.notifications.index') }}" class="dropdown-item d-flex justify-content-center p-3">
                             {{ __('View all notifications') }}
                         </a>
                     </li>

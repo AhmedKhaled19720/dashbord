@@ -50,7 +50,8 @@ class RoleController extends Controller
             $parts = explode('.', $permission->name);
             return $parts[0] ?? 'other';
         });
-        return view('dashboard.roles.create', compact('permissions'));
+        $rolePermissionIds = [];
+        return view('dashboard.roles.create', compact('permissions', 'rolePermissionIds'));
     }
 
     /**

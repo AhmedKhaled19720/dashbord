@@ -6,6 +6,41 @@
 
 <title>{{ dashboard_project_name() }} - Dashboard</title>
 
+<!-- Prevent FOUC (Flash of Unstyled Content) - Apply theme immediately -->
+<script>
+  (function() {
+    const getStoredTheme = () => {
+      try {
+        return localStorage.getItem('theme') || 'light';
+      } catch (e) {
+        return 'light';
+      }
+    };
+    const theme = getStoredTheme();
+    document.documentElement.setAttribute('data-bs-theme', theme);
+    // Set background color immediately to prevent white flash
+    if (theme === 'dark') {
+      document.documentElement.style.backgroundColor = '#1e1e2e';
+      document.documentElement.style.color = '#e4e4e7';
+    }
+    // Apply to body when it's available
+    if (document.body) {
+      if (theme === 'dark') {
+        document.body.style.backgroundColor = '#1e1e2e';
+        document.body.style.color = '#e4e4e7';
+      }
+    } else {
+      // Wait for body to be available
+      document.addEventListener('DOMContentLoaded', function() {
+        if (theme === 'dark') {
+          document.body.style.backgroundColor = '#1e1e2e';
+          document.body.style.color = '#e4e4e7';
+        }
+      });
+    }
+  })();
+</script>
+
 <meta name="description" content="" />
 
 <!-- Favicon -->

@@ -9,6 +9,7 @@ use App\Http\Controllers\Dashboard\SocialMediaController;
 use App\Http\Controllers\Dashboard\NotificationController;
 use App\Http\Controllers\Dashboard\VisitorController;
 use App\Http\Controllers\Dashboard\ActivityLogController;
+use App\Http\Controllers\Dashboard\MasterDataController;
 use App\Http\Controllers\TranslationController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
@@ -88,6 +89,17 @@ Route::prefix('dashboard')->name('dashboard.')->group(function () {
         // Activity Logs (Super Admin only)
         Route::get('/activity-logs', [ActivityLogController::class, 'index'])->name('activity-logs.index');
         Route::get('/activity-logs/{activityLog}', [ActivityLogController::class, 'show'])->name('activity-logs.show');
+
+        // Master Data (Dynamic CRUD by key)
+        Route::prefix('master-data/{key}')->name('master-data.')->group(function () {
+            Route::get('/', [MasterDataController::class, 'index'])->name('index');
+            Route::get('/create', [MasterDataController::class, 'create'])->name('create');
+            Route::post('/', [MasterDataController::class, 'store'])->name('store');
+            Route::get('/{masterData}', [MasterDataController::class, 'show'])->name('show');
+            Route::get('/{masterData}/edit', [MasterDataController::class, 'edit'])->name('edit');
+            Route::put('/{masterData}', [MasterDataController::class, 'update'])->name('update');
+            Route::delete('/{masterData}', [MasterDataController::class, 'destroy'])->name('destroy');
+        });
     });
 
     // Translation scanning routes

@@ -35,6 +35,12 @@ class RolesAndPermissionsSeeder extends Seeder
             'permissions.create',
             'permissions.edit',
             'permissions.delete',
+
+            // Master Data permissions
+            'master-data.view',
+            'master-data.create',
+            'master-data.edit',
+            'master-data.delete',
         ];
 
         foreach ($permissions as $permission) {
@@ -62,6 +68,7 @@ class RolesAndPermissionsSeeder extends Seeder
             'users.view',
             'roles.view',
             'permissions.view',
+            'master-data.view',
         ]);
     }
 }

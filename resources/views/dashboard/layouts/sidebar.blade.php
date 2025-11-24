@@ -114,6 +114,15 @@
                 </a>
             </li>
         @endif
+        <!-- Partners -->
+        @can('master-data.view')
+            <li class="menu-item {{ request()->routeIs('dashboard.master-data.*') && request()->route('key') == 'partners' ? 'active' : '' }}">
+                <a href="{{ route('dashboard.master-data.index', 'partners') }}" class="menu-link">
+                    <i class="menu-icon tf-icons bx bx-group"></i>
+                    <div class="text-truncate">{{ __('Partners') }}</div>
+                </a>
+            </li>
+        @endcan
         <!-- Settings (Super Admin Only) -->
         @if (auth()->user()->hasRole('super_admin'))
             <li class="menu-item {{ request()->routeIs('dashboard.settings.*') ? 'active' : '' }}">

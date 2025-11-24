@@ -39,6 +39,14 @@ class MasterData extends Model
     }
 
     /**
+     * Get all files for this master data
+     */
+    public function files()
+    {
+        return $this->morphMany(File::class, 'fileable');
+    }
+
+    /**
      * Get or set a master data value by key
      */
     public static function get($key, $default = null)

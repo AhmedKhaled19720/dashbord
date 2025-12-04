@@ -17,6 +17,21 @@ class DatabaseSeeder extends Seeder
         // Seed roles and permissions first
         $this->call([
             RolesAndPermissionsSeeder::class,
+            ServicesSeeder::class,
+            EngineeringAndDesignSeeder::class,
+            HangarsSeeder::class,
+            PrefabSeeder::class,
+            MetalWorksSeeder::class,
+            DoorsSeeder::class,
+            FirefightingSeeder::class,
+            HVACSeeder::class,
+            VRFSeeder::class,
+            MedicalGasSeeder::class,
+            ProjectsSeeder::class,
+            BlogsSeeder::class,
+            FAQsSeeder::class,
+            OutputsSeeder::class,
+            MethodologySeeder::class,
         ]);
 
         // Create or update super admin user

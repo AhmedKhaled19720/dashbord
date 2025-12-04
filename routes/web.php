@@ -100,6 +100,16 @@ Route::prefix('dashboard')->name('dashboard.')->group(function () {
             Route::put('/{masterData}', [MasterDataController::class, 'update'])->name('update');
             Route::delete('/{masterData}', [MasterDataController::class, 'destroy'])->name('destroy');
         });
+
+        // Services
+        Route::resource('services', \App\Http\Controllers\Dashboard\ServiceController::class);
+        Route::resource('projects', \App\Http\Controllers\Dashboard\ProjectController::class);
+        Route::resource('blogs', \App\Http\Controllers\Dashboard\BlogController::class);
+        Route::resource('faqs', \App\Http\Controllers\Dashboard\FaqController::class);
+        Route::resource('service-outputs', \App\Http\Controllers\Dashboard\ServiceOutputController::class);
+        Route::resource('service-methodology', \App\Http\Controllers\Dashboard\ServiceMethodologyController::class);
+        Route::resource('pages', \App\Http\Controllers\Dashboard\PageController::class);
+        Route::resource('page-sections', \App\Http\Controllers\Dashboard\PageSectionController::class);
     });
 
     // Translation scanning routes

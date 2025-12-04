@@ -6,16 +6,21 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Spatie\Translatable\HasTranslations;
 
 class File extends Model
 {
-    use HasFactory;
+    use HasFactory, HasTranslations;
+
+    public $translatable = ['alt'];
 
     protected $fillable = [
         'fileable_type',
         'fileable_id',
         'type',
         'path',
+        'file_url',
+        'alt',
         'disk',
         'original_name',
         'uploaded_by',

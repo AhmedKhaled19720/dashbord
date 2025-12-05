@@ -8,34 +8,28 @@
 
 <body>
     <!-- Layout wrapper -->
-    <div class="layout-wrapper layout-content-navbar">
+    <div class="layout-wrapper layout-content-navbar layout-without-menu">
         <div class="layout-container">
-            @include('dashboard.layouts.sidebar')
-
-            <!-- Layout container -->
+            <!-- Layout page -->
             <div class="layout-page">
                 <!-- Navbar -->
-
                 @include('dashboard.layouts.nav')
                 <!-- / Navbar -->
 
                 <!-- Content wrapper -->
-                <!-- Content wrapper -->
                 <div class="content-wrapper">
                     <div class="container-xxl flex-grow-1 container-p-y">
-                    @yield('breadcrumb')
-                    @yield('content')
+                        @yield('breadcrumb')
+                        @yield('content')
                     </div>
                     @include('dashboard.layouts.footer')
 
                     <div class="content-backdrop fade"></div>
                 </div>
+                <!-- Content wrapper -->
             </div>
             <!-- / Layout page -->
         </div>
-
-        <!-- Overlay -->
-        <div class="layout-overlay layout-menu-toggle"></div>
     </div>
     <!-- / Layout wrapper -->
 

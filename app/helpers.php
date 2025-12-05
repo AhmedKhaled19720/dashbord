@@ -252,7 +252,7 @@ if (!function_exists('dashboard_copyright_text')) {
      */
     function dashboard_copyright_text(): string
     {
-        return dashboard_setting('copyright.text', 'Inote');
+        return dashboard_setting('copyright.text', 'Ahmed Khaled');
     }
 }
 

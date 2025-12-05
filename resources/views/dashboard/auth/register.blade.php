@@ -90,7 +90,7 @@
 
                             </a>
                         </div>
-                        <form id="formAuthentication" class="mb-6" action="{{ url('dashboard/register') }}" method="post">
+                        <form id="formAuthentication" class="mb-6" action="{{ route('dashboard.register.submit') }}" method="post">
                             @csrf
 
                             {{-- Display validation errors --}}

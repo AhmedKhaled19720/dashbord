@@ -109,4 +109,7 @@
 
 <script src="{{asset('js/config.js')}}"></script>
 
-@stack('styles')
+    <!-- Custom Sidebar CSS -->
+    <link rel="stylesheet" href="{{ asset('assets/css/custom-sidebar.css') }}" />
+
+    @stack('styles')

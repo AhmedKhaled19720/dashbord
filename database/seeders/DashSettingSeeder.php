@@ -39,7 +39,7 @@ class DashSettingSeeder extends Seeder
             // General
             [
                 'key' => 'project_name',
-                'value' => config('app.name', 'Laravel'),
+                'value' => config('app.name', 'System'),
                 'type' => 'text',
                 'group' => 'general',
                 'description' => 'Project name displayed in page titles',
@@ -90,14 +90,14 @@ class DashSettingSeeder extends Seeder
             // Copyright
             [
                 'key' => 'copyright.link',
-                'value' => 'https://inote-tech.com/',
+                'value' => '#',
                 'type' => 'url',
                 'group' => 'copyright',
                 'description' => 'Copyright link in footer',
             ],
             [
                 'key' => 'copyright.text',
-                'value' => 'Inote',
+                'value' => 'Ahmed Khaled',
                 'type' => 'text',
                 'group' => 'copyright',
                 'description' => 'Copyright text in footer',

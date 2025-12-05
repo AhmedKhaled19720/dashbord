@@ -21,4 +21,7 @@
 <!-- Page JS -->
 <script src="{{ asset('js/dashboards-analytics.js') }}"></script>
 
+<!-- Custom Sidebar JS -->
+<script src="{{ asset('assets/js/custom-sidebar.js') }}"></script>
+
 @stack('scripts')

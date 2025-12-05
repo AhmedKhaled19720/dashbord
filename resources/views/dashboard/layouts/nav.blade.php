@@ -1,13 +1,115 @@
 <nav class="layout-navbar container-xxl navbar-detached navbar navbar-expand-xl align-items-center bg-navbar-theme"
     id="layout-navbar">
-    <div class="layout-menu-toggle navbar-nav align-items-xl-center me-4 me-xl-0">
-        <a id="sidebar-toggle" class="nav-item nav-link px-0 me-xl-6" href="javascript:void(0)" role="button" aria-controls="layout-menu" aria-expanded="true">
-            <i class="icon-base bx bx-menu icon-md"></i>
-        </a>
-    </div>
 
-    <div class="navbar-nav-right d-flex align-items-center" id="navbar-collapse">
-        <div class="flex-grow-1"></div>
+
+    <div class="d-flex align-items-center w-100" id="navbar-collapse">
+        <!-- Mobile Menu Toggle -->
+        <button class="btn btn-link mobile-menu-toggle me-3 p-2" type="button" data-bs-toggle="collapse" data-bs-target="#mobile-nav-menu" aria-expanded="false">
+            <i class="bx bx-menu icon-md"></i>
+        </button>
+        
+        <!-- Main Navigation (Left in LTR, Right in RTL) -->
+        <div class="navbar-nav-left d-flex align-items-center collapse navbar-collapse" id="mobile-nav-menu">
+            <ul class="navbar-nav align-items-center gap-3">
+                <!-- Dashboard -->
+                <li class="nav-item">
+                    <a href="{{ route('dashboard.home') }}" class="nav-link {{ request()->routeIs('dashboard.home') ? 'active' : '' }}">
+                        <i class="bx bx-home-smile me-1"></i> {{ __('Dashboard') }}
+                    </a>
+                </li>
+
+                <!-- Users -->
+                @can('users.view')
+                    <li class="nav-item dropdown">
+                        <a href="javascript:void(0);" class="nav-link {{ request()->routeIs('dashboard.users.*') ? 'active' : '' }}" data-bs-toggle="dropdown">
+                            <i class="bx bx-user me-1"></i> {{ __('Users') }} <i class="bx bx-chevron-down ms-1"></i>
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li>
+                                <a href="{{ route('dashboard.users.index') }}" class="dropdown-item {{ request()->routeIs('dashboard.users.index') ? 'active' : '' }}">
+                                    {{ __('Users List') }}
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+                @endcan
+
+
+
+
+
+                <!-- More Dropdown (for remaining items) -->
+                <li class="nav-item dropdown">
+                    <a href="javascript:void(0);" class="nav-link" data-bs-toggle="dropdown">
+                        <i class="bx bx-grid-alt me-1"></i> {{ __('More') }} <i class="bx bx-chevron-down ms-1"></i>
+                    </a>
+                    <ul class="dropdown-menu">
+                        <!-- Visitors -->
+                        @if (auth()->user()->hasRole('super_admin'))
+                            <li>
+                                <a href="{{ route('dashboard.visitors.index') }}" class="dropdown-item {{ request()->routeIs('dashboard.visitors.index') ? 'active' : '' }}">
+                                    <i class="bx bx-user-check me-2"></i> {{ __('Visitors') }}
+                                </a>
+                            </li>
+                        @endif
+
+                        <!-- Activity Logs -->
+                        @if (auth()->user()->hasRole('super_admin'))
+                            <li>
+                                <a href="{{ route('dashboard.activity-logs.index') }}" class="dropdown-item {{ request()->routeIs('dashboard.activity-logs.index') ? 'active' : '' }}">
+                                    <i class="bx bx-history me-2"></i> {{ __('Activity Logs') }}
+                                </a>
+                            </li>
+                        @endif
+
+                        <!-- Social Media -->
+                        @if (auth()->user()->hasRole('super_admin'))
+                            <li>
+                                <a href="{{ route('dashboard.social-media.index') }}" class="dropdown-item {{ request()->routeIs('dashboard.social-media.index') ? 'active' : '' }}">
+                                    <i class="bx bx-share-alt me-2"></i> {{ __('Social Media') }}
+                                </a>
+                            </li>
+                        @endif
+
+                        <!-- Partners -->
+                        @can('master-data.view')
+                            <li>
+                                <a href="{{ route('dashboard.master-data.index', 'partners') }}" class="dropdown-item {{ request()->routeIs('dashboard.master-data.*') && request()->route('key') == 'partners' ? 'active' : '' }}">
+                                    <i class="bx bx-group me-2"></i> {{ __('Partners') }}
+                                </a>
+                            </li>
+                        @endcan
+
+                        <!-- Settings with submenu -->
+                        @if (auth()->user()->hasRole('super_admin'))
+                            <li>
+                                <div class="dropdown-divider"></div>
+                            </li>
+                            <li class="dropend">
+                                <a class="dropdown-item dropdown-toggle" href="javascript:void(0);" data-bs-toggle="dropdown">
+                                    <i class="bx bx-cog me-2"></i> {{ __('Settings') }}
+                                </a>
+                                <ul class="dropdown-menu">
+                                    <li>
+                                        <a href="{{ route('dashboard.settings.index') }}" class="dropdown-item {{ request()->routeIs('dashboard.settings.index') ? 'active' : '' }}">
+                                            <i class="bx bx-cog me-2"></i> {{ __('General Settings') }}
+                                        </a>
+                                    </li>
+                                    @can('roles.view')
+                                        <li>
+                                            <a href="{{ route('dashboard.roles.index') }}" class="dropdown-item {{ request()->routeIs('dashboard.roles.index') ? 'active' : '' }}">
+                                                <i class="bx bx-shield me-2"></i> {{ __('Roles') }}
+                                            </a>
+                                        </li>
+                                    @endcan
+                                </ul>
+                            </li>
+                        @endif
+                    </ul>
+                </li>
+            </ul>
+        </div>
+
         <ul class="navbar-nav align-items-center gap-2 {{ getDirection() === 'rtl' ? '' : 'flex-row' }}" {{ getDirection() === 'rtl' ? 'style="flex-direction:row-reverse"' : '' }}>
             <!-- Language Switcher -->
             <li class="nav-item navbar-dropdown dropdown-language dropdown">
@@ -67,7 +169,7 @@
                 <ul class="dropdown-menu dropdown-menu-end py-0" style="width: 350px;">
                     <li class="dropdown-menu-header border-bottom">
                         <div class="dropdown-header d-flex align-items-center py-3">
-                            <h5 class="text-body mb-0 me-auto">{{ __('Notifications') }}</h5>
+                            <h5 class="text-body mb-0 {{ getDirection() === 'rtl' ? 'ms-auto' : 'me-auto' }}">{{ __('Notifications') }}</h5>
                             @if($unreadCount > 0)
                                 <form action="{{ route('dashboard.notifications.mark-all-read') }}" method="POST" class="d-inline">
                                     @csrf
@@ -86,7 +188,7 @@
                                     <li class="list-group-item list-group-item-action dropdown-notifications-item {{ !$notification->is_read ? 'bg-light' : '' }}">
                                         <a href="{{ route('dashboard.notifications.show', $notification) }}" class="text-decoration-none text-body">
                                             <div class="d-flex">
-                                                <div class="flex-shrink-0 me-3">
+                                                <div class="flex-shrink-0 {{ getDirection() === 'rtl' ? 'ms-3' : 'me-3' }}">
                                                     <div class="avatar">
                                                         <span class="avatar-initial rounded-circle {{ $notification->type === 'contact_form' ? 'bg-label-primary' : 'bg-label-info' }}">
                                                             <i class="bx {{ $notification->type === 'contact_form' ? 'bx-envelope' : 'bx-info-circle' }}"></i>

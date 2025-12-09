@@ -37,7 +37,7 @@
                         </div>
                         <div>
                             <h5 class="mb-0 fw-semibold">{{ __('Question & Answer') }}</h5>
-                            <small class="text-muted">{{ __('View question and answer in both languages') }}</small>
+
                         </div>
                     </div>
                 </div>

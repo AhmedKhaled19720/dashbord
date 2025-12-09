@@ -17,12 +17,13 @@ class DatabaseSeeder extends Seeder
         // Seed roles and permissions first
         $this->call([
             RolesAndPermissionsSeeder::class,
-            ServicesSeeder::class,
+            ServiceSeeder::class,
             EngineeringAndDesignSeeder::class,
             HangarsSeeder::class,
             PrefabSeeder::class,
             MetalWorksSeeder::class,
             DoorsSeeder::class,
+            DashSettingSeeder::class,
             FirefightingSeeder::class,
             HVACSeeder::class,
             VRFSeeder::class,

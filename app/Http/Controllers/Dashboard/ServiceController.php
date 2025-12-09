@@ -15,33 +15,23 @@ class ServiceController extends Controller
     public function index(Request $request)
     {
         // Get main services (parent_id is null) with their subservices
-        $query = Service::with(['subservices' => function($q) {
-            $q->withCount([
-                'projects',
-                'blogs',
-                'faqs',
-                'serviceOutputs',
-                'serviceMethodology'
-            ]);
-        }])->withCount([
-            'projects',
-            'blogs',
-            'faqs',
-            'serviceOutputs',
-            'serviceMethodology',
-            'subservices'
-        ])->whereNull('parent_id');
+        $query = Service::with([
+            'subservices' => function ($q) {
+                $q->withCount(['projects', 'blogs', 'faqs', 'serviceOutputs', 'serviceMethodology']);
+            },
+        ])
+            ->withCount(['projects', 'blogs', 'faqs', 'serviceOutputs', 'serviceMethodology', 'subservices'])
+            ->whereNull('parent_id');
 
         // Search filter
         if ($request->filled('search')) {
             $search = $request->search;
-            $query->where(function($q) use ($search) {
-                $q->where('slug', 'like', "%{$search}%")
-                  ->orWhereJsonContains('title', $search);
+            $query->where(function ($q) use ($search) {
+                $q->where('slug', 'like', "%{$search}%")->orWhereJsonContains('title', $search);
             });
         }
 
-        $services = $query->latest()->get();
+        $services = $query->latest()->paginate(15);
 
         return view('dashboard.services.index', compact('services'));
     }
@@ -82,8 +72,7 @@ class ServiceController extends Controller
 
         Service::create($validated);
 
-        return redirect()->route('dashboard.services.index')
-            ->with('success', __('Service created successfully.'));
+        return redirect()->route('dashboard.services.index')->with('success', __('Service created successfully.'));
     }
 
     /**
@@ -92,11 +81,21 @@ class ServiceController extends Controller
     public function show(Service $service)
     {
         $service->load([
-            'projects' => function($q) { $q->latest(); },
-            'blogs' => function($q) { $q->latest(); },
-            'faqs' => function($q) { $q->latest(); },
-            'serviceOutputs' => function($q) { $q->orderBy('number'); },
-            'serviceMethodology' => function($q) { $q->orderBy('step_number'); }
+            'projects' => function ($q) {
+                $q->latest();
+            },
+            'blogs' => function ($q) {
+                $q->latest();
+            },
+            'faqs' => function ($q) {
+                $q->latest();
+            },
+            'serviceOutputs' => function ($q) {
+                $q->orderBy('number');
+            },
+            'serviceMethodology' => function ($q) {
+                $q->orderBy('step_number');
+            },
         ]);
         return view('dashboard.services.show', compact('service'));
     }
@@ -107,9 +106,7 @@ class ServiceController extends Controller
     public function edit(Service $service)
     {
         // Get only main services (parent_id is null) for parent selection, excluding current service
-        $mainServices = Service::whereNull('parent_id')
-            ->where('id', '!=', $service->id)
-            ->get();
+        $mainServices = Service::whereNull('parent_id')->where('id', '!=', $service->id)->get();
         return view('dashboard.services.edit', compact('service', 'mainServices'));
     }
 
@@ -134,7 +131,9 @@ class ServiceController extends Controller
 
         // Prevent circular reference: service cannot be its own parent
         if ($validated['parent_id'] == $service->id) {
-            return back()->withErrors(['parent_id' => __('A service cannot be its own parent.')])->withInput();
+            return back()
+                ->withErrors(['parent_id' => __('A service cannot be its own parent.')])
+                ->withInput();
         }
 
         // Generate slug if not provided
@@ -144,8 +143,7 @@ class ServiceController extends Controller
 
         $service->update($validated);
 
-        return redirect()->route('dashboard.services.index')
-            ->with('success', __('Service updated successfully.'));
+        return redirect()->route('dashboard.services.index')->with('success', __('Service updated successfully.'));
     }
 
     /**
@@ -155,7 +153,6 @@ class ServiceController extends Controller
     {
         $service->delete();
 
-        return redirect()->route('dashboard.services.index')
-            ->with('success', __('Service deleted successfully.'));
+        return redirect()->route('dashboard.services.index')->with('success', __('Service deleted successfully.'));
     }
 }

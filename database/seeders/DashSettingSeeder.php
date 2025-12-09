@@ -47,7 +47,7 @@ class DashSettingSeeder extends Seeder
             // Colors
             [
                 'key' => 'color.primary',
-                'value' => '#696cff',
+                'value' => '#ed8021',
                 'type' => 'color',
                 'group' => 'colors',
                 'description' => 'Primary color',
@@ -90,14 +90,14 @@ class DashSettingSeeder extends Seeder
             // Copyright
             [
                 'key' => 'copyright.link',
-                'value' => 'https://inote-tech.com/',
+                'value' => '#',
                 'type' => 'url',
                 'group' => 'copyright',
                 'description' => 'Copyright link in footer',
             ],
             [
                 'key' => 'copyright.text',
-                'value' => 'Inote',
+                'value' => 'Ahmed khaled',
                 'type' => 'text',
                 'group' => 'copyright',
                 'description' => 'Copyright text in footer',
